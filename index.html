@@ -17,7 +17,6 @@
       --accent: #6366f1;
       --accent-2: #a855f7;
       --success: #10b981;
-      --danger: #ef4444;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -31,7 +30,6 @@
       overflow-x: hidden;
     }
 
-    /* Animierter Hintergrund-Glow */
     .bg-glow {
       position: fixed;
       inset: 0;
@@ -54,7 +52,6 @@
       margin-bottom: 3.5rem;
     }
 
-    /* Versteckter Trigger: sieht aus wie normales Badge, kein Pointer-Cursor */
     .secret-trigger {
       display: inline-block;
       padding: 0.4rem 1rem;
@@ -88,7 +85,6 @@
       margin: 0 auto;
     }
 
-    /* Filter- und Suchleiste */
     .controls {
       display: flex;
       flex-wrap: wrap;
@@ -138,10 +134,9 @@
       color: #fff;
     }
 
-    /* Karten-Grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
       gap: 1.8rem;
     }
 
@@ -164,26 +159,82 @@
       box-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.7), 0 0 25px rgba(99, 102, 241, 0.2);
     }
 
-    .card-image-wrap {
+    /* Live-Screenshot Container (Browser-Fenster-Optik) */
+    .preview-box {
       position: relative;
       width: 100%;
-      aspect-ratio: 2 / 1;
+      aspect-ratio: 16 / 10;
       background: #0b1120;
       overflow: hidden;
       border-bottom: 1px solid var(--border);
     }
 
-    .card-image-wrap img {
+    .browser-bar {
+      position: relative;
+      z-index: 3;
+      height: 24px;
+      background: #0f172a;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      padding: 0 10px;
+      gap: 5px;
+    }
+
+    .browser-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .browser-url {
+      margin-left: 6px;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .preview-viewport {
+      position: relative;
+      width: 100%;
+      height: calc(100% - 24px);
+      overflow: hidden;
+      background: #090d16;
+    }
+
+    /* Skaliertes Live-Iframe der echten Seite */
+    .live-iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1280px;
+      height: 800px;
+      border: 0;
+      transform-origin: top left;
+      pointer-events: none;
+      background: #ffffff;
+    }
+
+    .custom-preview-img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.45s ease;
+      display: block;
     }
 
-    .card:hover .card-image-wrap img { transform: scale(1.05); }
+    /* Unsichtbarer Schutz-Layer über dem Iframe für saubere Karten-Klicks */
+    .preview-shield {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: linear-gradient(to bottom, transparent 75%, rgba(7, 10, 18, 0.35));
+    }
 
     .card-body {
-      padding: 1.5rem;
+      padding: 1.45rem;
       display: flex;
       flex-direction: column;
       flex-grow: 1;
@@ -232,11 +283,11 @@
     .lang-dot { width: 9px; height: 9px; border-radius: 50%; }
     .card-stats { display: flex; gap: 0.8rem; }
 
-    /* Modals (Detailseite & Admin) */
+    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(3, 6, 14, 0.82);
+      background: rgba(3, 6, 14, 0.84);
       backdrop-filter: blur(10px);
       display: none;
       align-items: center;
@@ -255,7 +306,7 @@
       border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 22px;
       width: 100%;
-      max-width: 760px;
+      max-width: 780px;
       max-height: 90vh;
       overflow-y: auto;
       box-shadow: 0 30px 70px rgba(0, 0, 0, 0.85);
@@ -264,17 +315,17 @@
 
     .modal-close {
       position: absolute;
-      top: 1rem;
-      right: 1rem;
-      width: 38px;
-      height: 38px;
+      top: 0.85rem;
+      right: 0.85rem;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
-      border: 1px solid rgba(255,255,255,0.15);
-      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(15, 23, 42, 0.9);
       color: #fff;
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       cursor: pointer;
-      z-index: 10;
+      z-index: 20;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -283,12 +334,13 @@
 
     .modal-close:hover { background: var(--accent); }
 
-    .detail-hero {
+    .detail-hero-wrap {
       width: 100%;
-      aspect-ratio: 2.1 / 1;
-      object-fit: cover;
+      aspect-ratio: 16 / 9;
       border-bottom: 1px solid var(--border);
       background: #090d16;
+      position: relative;
+      overflow: hidden;
     }
 
     .detail-content { padding: 2rem; }
@@ -311,7 +363,6 @@
       line-height: 1.7;
     }
 
-    /* GitHub Stats Grid im Detail-Modal */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
@@ -329,7 +380,6 @@
     .stat-label { font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
     .stat-value { font-size: 1.25rem; font-weight: 700; color: #fff; margin-top: 0.2rem; }
 
-    /* Sprach-Balken wie auf GitHub */
     .lang-section { margin-bottom: 2rem; }
     .lang-section h4 { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.6rem; text-transform: uppercase; letter-spacing: 0.04em; }
 
@@ -378,7 +428,7 @@
     .btn-secondary { background: rgba(255, 255, 255, 0.07); color: #fff; border: 1px solid var(--border); }
     .btn-success { background: var(--success); color: #052e16; }
 
-    /* Admin Backend Styling */
+    /* Admin Backend */
     .admin-modal { max-width: 860px; padding: 2rem; }
     .admin-header { margin-bottom: 1.5rem; padding-right: 2.5rem; }
     .admin-header h2 { font-size: 1.6rem; margin-bottom: 0.3rem; }
@@ -433,7 +483,6 @@
       width: 100%;
     }
 
-    /* Toggle Switch */
     .switch { position: relative; display: inline-block; width: 46px; height: 26px; }
     .switch input { opacity: 0; width: 0; height: 0; }
     .slider {
@@ -452,7 +501,7 @@
       background-size: 200% 100%;
       animation: shimmer 1.5s infinite;
       border-radius: 18px;
-      height: 340px;
+      height: 360px;
       border: 1px solid var(--border);
     }
 
@@ -467,7 +516,6 @@
 
   <div class="container">
     <header>
-      <!-- 5x schnell hierauf klicken öffnet das versteckte Admin-Panel -->
       <div id="secret-badge" class="secret-trigger">GitHub Pages Showcase</div>
       <h1>Meine Web-Projekte</h1>
       <p>Interaktive Apps, Tools und Experimente von <strong>craziestboionearth</strong>.</p>
@@ -493,7 +541,7 @@
   <div id="detail-modal" class="modal-backdrop">
     <div class="modal">
       <button class="modal-close" onclick="closeModals()">✕</button>
-      <img id="d-img" class="detail-hero" src="" alt="Projekt Vorschau">
+      <div id="d-hero-wrap" class="detail-hero-wrap"></div>
       <div class="detail-content">
         <div class="detail-header">
           <div>
@@ -548,7 +596,7 @@
       <button class="modal-close" onclick="closeModals()">✕</button>
       <div class="admin-header">
         <h2>Projekt-Verwaltung (Backend)</h2>
-        <p>Steuere, welche Projekte öffentlich sichtbar sind und passe Beschreibungen oder Vorschaubilder an.</p>
+        <p>Steuere, welche Projekte öffentlich sichtbar sind und passe Beschreibungen oder eigene Vorschaubilder an.</p>
       </div>
 
       <div class="admin-toolbar">
@@ -567,7 +615,7 @@
 
   <script>
     const USERNAME = 'craziestboionearth';
-    const REPO_CACHE_KEY = `gh_repos_${USERNAME}_v2`;
+    const REPO_CACHE_KEY = `gh_repos_${USERNAME}_v3`;
     const CONFIG_STORAGE_KEY = `gh_admin_config_${USERNAME}_v1`;
 
     const LANG_COLORS = {
@@ -582,7 +630,7 @@
     let activeLang = 'Alle';
     let searchQuery = '';
 
-    // 1. Versteckter 5x-Klick-Trigger auf das Badge
+    // Versteckter 5x-Klick-Trigger
     let clickCount = 0;
     let clickTimer = null;
     document.getElementById('secret-badge').addEventListener('click', () => {
@@ -596,7 +644,6 @@
       }
     });
 
-    // Konfiguration laden (erst config.json aus Repo, dann lokale Admin-Änderungen)
     async function loadConfig() {
       try {
         const res = await fetch(`./config.json?t=${Date.now()}`);
@@ -624,6 +671,10 @@
       return name.replace(/[-_]/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
     }
 
+    function getLiveUrl(repo) {
+      return repo.homepage || `https://${USERNAME}.github.io/${repo.name}/`;
+    }
+
     function getDescription(repo) {
       const custom = siteConfig.overrides?.[repo.name]?.description;
       if (custom && custom.trim() !== '') return custom;
@@ -632,11 +683,23 @@
       return `${lang}Interaktives Web-Projekt auf GitHub Pages.`;
     }
 
-    function getImage(repo) {
+    function getCustomImage(repo) {
       const custom = siteConfig.overrides?.[repo.name]?.image;
-      if (custom && custom.trim() !== '') return custom;
-      return `https://opengraph.githubassets.com/1/${USERNAME}/${repo.name}`;
+      return custom && custom.trim() !== '' ? custom : null;
     }
+
+    // Skaliert alle Live-Iframes exakt auf die Breite ihres Containers
+    function scaleAllIframes() {
+      document.querySelectorAll('.preview-viewport').forEach(box => {
+        const iframe = box.querySelector('.live-iframe');
+        if (iframe) {
+          const scale = box.clientWidth / 1280;
+          iframe.style.transform = `scale(${scale})`;
+        }
+      });
+    }
+
+    window.addEventListener('resize', scaleAllIframes);
 
     function renderFilters() {
       const visibleRepos = allRepos.filter(r => !siteConfig.hidden.includes(r.name));
@@ -675,14 +738,28 @@
       grid.innerHTML = filtered.map(repo => {
         const title = formatTitle(repo.name);
         const desc = getDescription(repo);
-        const img = getImage(repo);
+        const liveUrl = getLiveUrl(repo);
+        const customImg = getCustomImage(repo);
         const lang = repo.language || 'Web';
         const dotColor = LANG_COLORS[repo.language] || '#6366f1';
 
+        const previewContent = customImg
+          ? `<img class="custom-preview-img" src="${customImg}" alt="${title}" loading="lazy">`
+          : `<iframe class="live-iframe" src="${liveUrl}" loading="lazy" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>`;
+
         return `
           <article class="card" onclick="openDetailModal('${repo.name}')">
-            <div class="card-image-wrap">
-              <img src="${img}" alt="${title}" loading="lazy">
+            <div class="preview-box">
+              <div class="browser-bar">
+                <span class="browser-dot"></span>
+                <span class="browser-dot"></span>
+                <span class="browser-dot"></span>
+                <span class="browser-url">${USERNAME}.github.io/${repo.name}</span>
+              </div>
+              <div class="preview-viewport">
+                ${previewContent}
+                <div class="preview-shield"></div>
+              </div>
             </div>
             <div class="card-body">
               <div class="card-title-row">
@@ -704,15 +781,33 @@
           </article>
         `;
       }).join('');
+
+      requestAnimationFrame(scaleAllIframes);
     }
 
-    // DETAIL MODAL ÖFFNEN & LIVE-SPRACHEN LADEN
     async function openDetailModal(repoName) {
       const repo = allRepos.find(r => r.name === repoName);
       if (!repo) return;
 
-      const liveUrl = repo.homepage || `https://${USERNAME}.github.io/${repo.name}/`;
-      document.getElementById('d-img').src = getImage(repo);
+      const liveUrl = getLiveUrl(repo);
+      const customImg = getCustomImage(repo);
+      const heroWrap = document.getElementById('d-hero-wrap');
+
+      heroWrap.innerHTML = `
+        <div class="browser-bar">
+          <span class="browser-dot"></span>
+          <span class="browser-dot"></span>
+          <span class="browser-dot"></span>
+          <span class="browser-url">${liveUrl}</span>
+        </div>
+        <div class="preview-viewport">
+          ${customImg
+            ? `<img class="custom-preview-img" src="${customImg}" alt="${repo.name}">`
+            : `<iframe class="live-iframe" src="${liveUrl}" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>`}
+          <div class="preview-shield"></div>
+        </div>
+      `;
+
       document.getElementById('d-title').textContent = formatTitle(repo.name);
       document.getElementById('d-repo-name').textContent = `${USERNAME}/${repo.name}`;
       document.getElementById('d-license').textContent = repo.license?.spdx_id || 'Open Source';
@@ -731,6 +826,7 @@
       legend.innerHTML = '<span style="color:var(--text-muted)">Lade Sprach-Statistiken...</span>';
 
       document.getElementById('detail-modal').classList.add('open');
+      requestAnimationFrame(scaleAllIframes);
 
       try {
         const res = await fetch(repo.languages_url);
@@ -763,7 +859,6 @@
       }
     }
 
-    // ADMIN BACKEND FUNKTIONEN
     function openAdminModal() {
       const list = document.getElementById('admin-list');
       list.innerHTML = allRepos.map(repo => {
@@ -788,7 +883,7 @@
             </div>
             <div class="admin-inputs">
               <input class="admin-input" type="text" placeholder="Eigene Beschreibung (optional)" value="${customDesc.replace(/"/g, '&quot;')}" onchange="updateOverride('${repo.name}', 'description', this.value)">
-              <input class="admin-input" type="text" placeholder="Eigene Bild-URL (optional)" value="${customImg.replace(/"/g, '&quot;')}" onchange="updateOverride('${repo.name}', 'image', this.value)">
+              <input class="admin-input" type="text" placeholder="Eigene Bild-URL statt Live-Vorschau (optional)" value="${customImg.replace(/"/g, '&quot;')}" onchange="updateOverride('${repo.name}', 'image', this.value)">
             </div>
           </div>
         `;
