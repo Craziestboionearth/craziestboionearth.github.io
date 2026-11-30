@@ -6,38 +6,47 @@
   <title>craziestboionearth · Projekte</title>
   <style>
     :root {
-      --bg: #0b0f19;
-      --surface: #131a2a;
-      --surface-hover: #1a2338;
+      --bg: #070a12;
+      --surface: rgba(19, 26, 42, 0.75);
+      --surface-solid: #111827;
+      --surface-hover: rgba(28, 38, 61, 0.9);
       --border: rgba(255, 255, 255, 0.08);
-      --border-hover: rgba(99, 102, 241, 0.5);
-      --text: #f1f5f9;
+      --border-hover: rgba(129, 140, 248, 0.5);
+      --text: #f8fafc;
       --text-muted: #94a3b8;
       --accent: #6366f1;
-      --accent-glow: rgba(99, 102, 241, 0.25);
+      --accent-2: #a855f7;
+      --success: #10b981;
+      --danger: #ef4444;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--bg);
-      background-image: 
-        radial-gradient(circle at 15% 0%, rgba(99, 102, 241, 0.15), transparent 35%),
-        radial-gradient(circle at 85% 10%, rgba(168, 85, 247, 0.12), transparent 35%);
       color: var(--text);
       min-height: 100vh;
       line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Animierter Hintergrund-Glow */
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(99, 102, 241, 0.16), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.14), transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(14, 165, 233, 0.1), transparent 45%);
+      pointer-events: none;
     }
 
     .container {
-      max-width: 1120px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 4rem 1.5rem;
+      padding: 4rem 1.5rem 5rem;
     }
 
     header {
@@ -45,67 +54,121 @@
       margin-bottom: 3.5rem;
     }
 
-    .badge {
+    /* Versteckter Trigger: sieht aus wie normales Badge, kein Pointer-Cursor */
+    .secret-trigger {
       display: inline-block;
-      padding: 0.35rem 0.9rem;
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.05em;
+      padding: 0.4rem 1rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: #a5b4fc;
       background: rgba(99, 102, 241, 0.12);
       border: 1px solid rgba(99, 102, 241, 0.25);
       border-radius: 999px;
-      margin-bottom: 1rem;
+      margin-bottom: 1.1rem;
+      user-select: none;
+      cursor: default;
     }
 
     h1 {
-      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
       font-weight: 800;
       letter-spacing: -0.03em;
-      background: linear-gradient(135deg, #ffffff 0%, #94a3b8 100%);
+      background: linear-gradient(135deg, #ffffff 10%, #c7d2fe 55%, #94a3b8 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.8rem;
     }
 
     header p {
       color: var(--text-muted);
       font-size: 1.1rem;
-      max-width: 540px;
+      max-width: 560px;
       margin: 0 auto;
     }
 
+    /* Filter- und Suchleiste */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2.2rem;
+    }
+
+    .search-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.65rem 1rem;
+      color: var(--text);
+      font-size: 0.95rem;
+      width: 100%;
+      max-width: 300px;
+      outline: none;
+      backdrop-filter: blur(12px);
+      transition: border-color 0.2s;
+    }
+
+    .search-box:focus { border-color: var(--accent); }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .pill:hover, .pill.active {
+      background: rgba(99, 102, 241, 0.2);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* Karten-Grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 1.75rem;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 1.8rem;
     }
 
     .card {
       background: var(--surface);
+      backdrop-filter: blur(14px);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      text-decoration: none;
-      color: inherit;
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+      cursor: pointer;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s, box-shadow 0.28s, background 0.28s;
     }
 
     .card:hover {
-      transform: translateY(-6px);
+      transform: translateY(-7px);
       background: var(--surface-hover);
       border-color: var(--border-hover);
-      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6), 0 0 20px var(--accent-glow);
+      box-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.7), 0 0 25px rgba(99, 102, 241, 0.2);
     }
 
     .card-image-wrap {
       position: relative;
       width: 100%;
       aspect-ratio: 2 / 1;
-      background: #0f172a;
+      background: #0b1120;
       overflow: hidden;
       border-bottom: 1px solid var(--border);
     }
@@ -114,12 +177,10 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.4s ease;
+      transition: transform 0.45s ease;
     }
 
-    .card:hover .card-image-wrap img {
-      transform: scale(1.04);
-    }
+    .card:hover .card-image-wrap img { transform: scale(1.05); }
 
     .card-body {
       padding: 1.5rem;
@@ -133,181 +194,500 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.5rem;
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.55rem;
     }
 
-    .card-title {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: #fff;
-    }
+    .card-title { font-size: 1.25rem; font-weight: 700; color: #fff; }
 
-    .arrow {
+    .card-badge {
+      font-size: 0.75rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.06);
       color: var(--text-muted);
-      transition: transform 0.2s ease, color 0.2s ease;
-      font-size: 1.2rem;
-    }
-
-    .card:hover .arrow {
-      transform: translate(3px, -3px);
-      color: #a5b4fc;
     }
 
     .card-desc {
       color: var(--text-muted);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       flex-grow: 1;
       margin-bottom: 1.25rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .card-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
-      padding-top: 1rem;
+      padding-top: 0.95rem;
       border-top: 1px solid var(--border);
     }
 
-    .lang-tag {
-      display: inline-flex;
+    .lang-tag { display: inline-flex; align-items: center; gap: 0.45rem; font-weight: 500; color: #e2e8f0; }
+    .lang-dot { width: 9px; height: 9px; border-radius: 50%; }
+    .card-stats { display: flex; gap: 0.8rem; }
+
+    /* Modals (Detailseite & Admin) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 14, 0.82);
+      backdrop-filter: blur(10px);
+      display: none;
       align-items: center;
-      gap: 0.4rem;
-      font-weight: 500;
+      justify-content: center;
+      padding: 1.25rem;
+      z-index: 100;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .modal {
+      background: var(--surface-solid);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 22px;
+      width: 100%;
+      max-width: 760px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.85);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(15, 23, 42, 0.85);
+      color: #fff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .modal-close:hover { background: var(--accent); }
+
+    .detail-hero {
+      width: 100%;
+      aspect-ratio: 2.1 / 1;
+      object-fit: cover;
+      border-bottom: 1px solid var(--border);
+      background: #090d16;
+    }
+
+    .detail-content { padding: 2rem; }
+
+    .detail-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .detail-title { font-size: 1.85rem; font-weight: 800; }
+
+    .detail-desc {
+      color: #cbd5e1;
+      font-size: 1.02rem;
+      margin-bottom: 1.75rem;
+      line-height: 1.7;
+    }
+
+    /* GitHub Stats Grid im Detail-Modal */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+    }
+
+    .stat-label { font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .stat-value { font-size: 1.25rem; font-weight: 700; color: #fff; margin-top: 0.2rem; }
+
+    /* Sprach-Balken wie auf GitHub */
+    .lang-section { margin-bottom: 2rem; }
+    .lang-section h4 { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.6rem; text-transform: uppercase; letter-spacing: 0.04em; }
+
+    .lang-bar {
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      background: rgba(255,255,255,0.06);
+      margin-bottom: 0.7rem;
+    }
+
+    .lang-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.85rem;
       color: #cbd5e1;
     }
 
-    .lang-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
+    .lang-legend-item { display: flex; align-items: center; gap: 0.4rem; }
+
+    .detail-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
     }
 
-    /* Lade-Skeletons für sofortiges Feedback */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.4rem;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s, opacity 0.2s, background 0.2s;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; }
+    .btn-secondary { background: rgba(255, 255, 255, 0.07); color: #fff; border: 1px solid var(--border); }
+    .btn-success { background: var(--success); color: #052e16; }
+
+    /* Admin Backend Styling */
+    .admin-modal { max-width: 860px; padding: 2rem; }
+    .admin-header { margin-bottom: 1.5rem; padding-right: 2.5rem; }
+    .admin-header h2 { font-size: 1.6rem; margin-bottom: 0.3rem; }
+    .admin-header p { color: var(--text-muted); font-size: 0.92rem; }
+
+    .admin-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      background: rgba(99, 102, 241, 0.08);
+      border: 1px solid rgba(99, 102, 241, 0.25);
+      padding: 1rem;
+      border-radius: 14px;
+      margin-bottom: 1.5rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .admin-list { display: flex; flex-direction: column; gap: 1rem; }
+
+    .admin-item {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.1rem;
+      display: grid;
+      gap: 0.8rem;
+    }
+
+    .admin-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .admin-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 640px) { .admin-inputs { grid-template-columns: 1fr; } }
+
+    .admin-input {
+      background: #090d16;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.55rem 0.75rem;
+      color: #fff;
+      font-size: 0.88rem;
+      width: 100%;
+    }
+
+    /* Toggle Switch */
+    .switch { position: relative; display: inline-block; width: 46px; height: 26px; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute; cursor: pointer; inset: 0;
+      background-color: #334155; transition: .3s; border-radius: 999px;
+    }
+    .slider:before {
+      position: absolute; content: ""; height: 20px; width: 20px;
+      left: 3px; bottom: 3px; background-color: white; transition: .3s; border-radius: 50%;
+    }
+    input:checked + .slider { background-color: var(--success); }
+    input:checked + .slider:before { transform: translateX(20px); }
+
     .skeleton {
       background: linear-gradient(90deg, var(--surface) 25%, #1e293b 50%, var(--surface) 75%);
       background-size: 200% 100%;
       animation: shimmer 1.5s infinite;
-      border-radius: 16px;
-      height: 330px;
+      border-radius: 18px;
+      height: 340px;
       border: 1px solid var(--border);
     }
 
-    @keyframes shimmer {
-      0% { background-position: 200% 0; }
-      100% { background-position: -200% 0; }
-    }
+    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 
-    footer {
-      text-align: center;
-      margin-top: 4rem;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-    }
-
-    footer a {
-      color: #a5b4fc;
-      text-decoration: none;
-    }
+    footer { text-align: center; margin-top: 4.5rem; color: var(--text-muted); font-size: 0.9rem; }
+    footer a { color: #a5b4fc; text-decoration: none; }
   </style>
 </head>
 <body>
+  <div class="bg-glow"></div>
+
   <div class="container">
     <header>
-      <div class="badge">GitHub Pages Showcase</div>
+      <!-- 5x schnell hierauf klicken öffnet das versteckte Admin-Panel -->
+      <div id="secret-badge" class="secret-trigger">GitHub Pages Showcase</div>
       <h1>Meine Web-Projekte</h1>
-      <p>Alle interaktiven Apps, Experimente und Seiten von <strong>craziestboionearth</strong> auf einen Blick.</p>
+      <p>Interaktive Apps, Tools und Experimente von <strong>craziestboionearth</strong>.</p>
     </header>
 
+    <div class="controls">
+      <input type="text" id="search-input" class="search-box" placeholder="Projekt suchen...">
+      <div id="lang-filters" class="filter-pills"></div>
+    </div>
+
     <main id="projects-grid" class="grid">
-      <!-- Platzhalter während des allerersten Ladens -->
       <div class="skeleton"></div>
       <div class="skeleton"></div>
       <div class="skeleton"></div>
     </main>
 
     <footer>
-      Gehostet auf GitHub Pages · <a href="https://github.com/craziestboionearth" target="_blank" rel="noopener">GitHub Profil öffnen ↗</a>
+      Gehostet auf GitHub Pages · <a href="https://github.com/craziestboionearth" target="_blank" rel="noopener">GitHub Profil ↗</a>
     </footer>
+  </div>
+
+  <!-- DETAIL MODAL -->
+  <div id="detail-modal" class="modal-backdrop">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModals()">✕</button>
+      <img id="d-img" class="detail-hero" src="" alt="Projekt Vorschau">
+      <div class="detail-content">
+        <div class="detail-header">
+          <div>
+            <h2 id="d-title" class="detail-title"></h2>
+            <span id="d-repo-name" style="color: var(--text-muted); font-size: 0.9rem;"></span>
+          </div>
+          <span id="d-license" class="card-badge"></span>
+        </div>
+
+        <p id="d-desc" class="detail-desc"></p>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-label">Stars</div>
+            <div id="d-stars" class="stat-value">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Forks</div>
+            <div id="d-forks" class="stat-value">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Open Issues</div>
+            <div id="d-issues" class="stat-value">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Größe</div>
+            <div id="d-size" class="stat-value">0 KB</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Letztes Update</div>
+            <div id="d-updated" class="stat-value">-</div>
+          </div>
+        </div>
+
+        <div class="lang-section">
+          <h4>Verwendete Sprachen</h4>
+          <div id="d-lang-bar" class="lang-bar"></div>
+          <div id="d-lang-legend" class="lang-legend"></div>
+        </div>
+
+        <div class="detail-actions">
+          <a id="d-live-btn" href="#" target="_blank" rel="noopener" class="btn btn-primary">Live-Projekt öffnen ↗</a>
+          <a id="d-repo-btn" href="#" target="_blank" rel="noopener" class="btn btn-secondary">GitHub Repository</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VERSTECKTES ADMIN BACKEND MODAL -->
+  <div id="admin-modal" class="modal-backdrop">
+    <div class="modal admin-modal">
+      <button class="modal-close" onclick="closeModals()">✕</button>
+      <div class="admin-header">
+        <h2>Projekt-Verwaltung (Backend)</h2>
+        <p>Steuere, welche Projekte öffentlich sichtbar sind und passe Beschreibungen oder Vorschaubilder an.</p>
+      </div>
+
+      <div class="admin-toolbar">
+        <span style="font-size: 0.85rem; color: #c7d2fe;">
+          Änderungen werden lokal gespeichert. Für alle Besucher live schalten: <strong>config.json</strong> ins Repo hochladen.
+        </span>
+        <div style="display: flex; gap: 0.5rem;">
+          <button class="btn btn-success" style="padding: 0.55rem 1rem; font-size: 0.85rem;" onclick="downloadConfig()">config.json herunterladen</button>
+          <button class="btn btn-secondary" style="padding: 0.55rem 1rem; font-size: 0.85rem;" onclick="resetConfig()">Zurücksetzen</button>
+        </div>
+      </div>
+
+      <div id="admin-list" class="admin-list"></div>
+    </div>
   </div>
 
   <script>
     const USERNAME = 'craziestboionearth';
-    const CACHE_KEY = `gh_pages_repos_${USERNAME}_v1`;
-
-    // Optional: Eigene Texte oder eigene Bilder für bestimmte Repos überschreiben
-    const CUSTOM_OVERRIDES = {
-      // Beispiel:
-      // 'mein-spiel': {
-      //   description: 'Ein kleines Browsergame mit Highscore-Liste.',
-      //   image: 'https://craziestboionearth.github.io/mein-spiel/preview.png'
-      // }
-    };
+    const REPO_CACHE_KEY = `gh_repos_${USERNAME}_v2`;
+    const CONFIG_STORAGE_KEY = `gh_admin_config_${USERNAME}_v1`;
 
     const LANG_COLORS = {
-      JavaScript: '#f1e05a',
-      TypeScript: '#3178c6',
-      HTML: '#e34c26',
-      CSS: '#563d7c',
-      Python: '#3572A5',
-      Vue: '#41b883',
-      Svelte: '#ff3e00'
+      JavaScript: '#f1e05a', TypeScript: '#3178c6', HTML: '#e34c26',
+      CSS: '#563d7c', Python: '#3572A5', Vue: '#41b883',
+      Svelte: '#ff3e00', Java: '#b07219', 'C#': '#178600',
+      'C++': '#f34b7d', PHP: '#4F5D95', Shell: '#89e051'
     };
 
-    function formatTitle(repoName) {
-      return repoName
-        .replace(/[-_]/g, ' ')
-        .replace(/\b\w/g, char => char.toUpperCase());
+    let allRepos = [];
+    let siteConfig = { hidden: [], overrides: {} };
+    let activeLang = 'Alle';
+    let searchQuery = '';
+
+    // 1. Versteckter 5x-Klick-Trigger auf das Badge
+    let clickCount = 0;
+    let clickTimer = null;
+    document.getElementById('secret-badge').addEventListener('click', () => {
+      clickCount++;
+      clearTimeout(clickTimer);
+      if (clickCount >= 5) {
+        clickCount = 0;
+        openAdminModal();
+      } else {
+        clickTimer = setTimeout(() => { clickCount = 0; }, 1200);
+      }
+    });
+
+    // Konfiguration laden (erst config.json aus Repo, dann lokale Admin-Änderungen)
+    async function loadConfig() {
+      try {
+        const res = await fetch(`./config.json?t=${Date.now()}`);
+        if (res.ok) {
+          const remoteConfig = await res.json();
+          siteConfig = { ...siteConfig, ...remoteConfig };
+        }
+      } catch (e) {}
+
+      const local = localStorage.getItem(CONFIG_STORAGE_KEY);
+      if (local) {
+        try {
+          siteConfig = JSON.parse(local);
+        } catch (e) {}
+      }
     }
 
-    function generateDescription(repo) {
-      if (CUSTOM_OVERRIDES[repo.name]?.description) {
-        return CUSTOM_OVERRIDES[repo.name].description;
-      }
-      if (repo.description) {
-        return repo.description;
-      }
-      const langText = repo.language ? `Entwickelt mit ${repo.language}. ` : '';
-      const date = new Date(repo.updated_at).toLocaleDateString('de-DE', { month: 'short', year: 'numeric' });
-      return `${langText}Interaktive Web-Anwendung auf GitHub Pages (zuletzt aktualisiert: ${date}).`;
+    function saveLocalConfig() {
+      localStorage.setItem(CONFIG_STORAGE_KEY, JSON.stringify(siteConfig));
+      renderFilters();
+      renderGrid();
     }
 
-    function getPreviewImage(repo) {
-      if (CUSTOM_OVERRIDES[repo.name]?.image) {
-        return CUSTOM_OVERRIDES[repo.name].image;
-      }
-      // Offizielles, automatisch generiertes Vorschaubild von GitHub
+    function formatTitle(name) {
+      return name.replace(/[-_]/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+    }
+
+    function getDescription(repo) {
+      const custom = siteConfig.overrides?.[repo.name]?.description;
+      if (custom && custom.trim() !== '') return custom;
+      if (repo.description) return repo.description;
+      const lang = repo.language ? `Entwickelt mit ${repo.language}. ` : '';
+      return `${lang}Interaktives Web-Projekt auf GitHub Pages.`;
+    }
+
+    function getImage(repo) {
+      const custom = siteConfig.overrides?.[repo.name]?.image;
+      if (custom && custom.trim() !== '') return custom;
       return `https://opengraph.githubassets.com/1/${USERNAME}/${repo.name}`;
     }
 
-    function renderRepos(repos) {
-      const grid = document.getElementById('projects-grid');
+    function renderFilters() {
+      const visibleRepos = allRepos.filter(r => !siteConfig.hidden.includes(r.name));
+      const langs = ['Alle', ...new Set(visibleRepos.map(r => r.language).filter(Boolean))];
+      const container = document.getElementById('lang-filters');
+      container.innerHTML = langs.map(lang => `
+        <button class="pill ${activeLang === lang ? 'active' : ''}" onclick="setLangFilter('${lang}')">${lang}</button>
+      `).join('');
+    }
 
-      if (!repos || repos.length === 0) {
-        grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted);">Keine weiteren GitHub Pages Projekte gefunden.</p>';
+    function setLangFilter(lang) {
+      activeLang = lang;
+      renderFilters();
+      renderGrid();
+    }
+
+    document.getElementById('search-input').addEventListener('input', (e) => {
+      searchQuery = e.target.value.toLowerCase();
+      renderGrid();
+    });
+
+    function renderGrid() {
+      const grid = document.getElementById('projects-grid');
+      const filtered = allRepos.filter(repo => {
+        if (siteConfig.hidden.includes(repo.name)) return false;
+        if (activeLang !== 'Alle' && repo.language !== activeLang) return false;
+        const text = `${repo.name} ${getDescription(repo)}`.toLowerCase();
+        return text.includes(searchQuery);
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 3rem 0;">Keine passenden Projekte gefunden.</p>';
         return;
       }
 
-      grid.innerHTML = repos.map(repo => {
-        const url = repo.homepage || `https://${USERNAME}.github.io/${repo.name}/`;
+      grid.innerHTML = filtered.map(repo => {
         const title = formatTitle(repo.name);
-        const desc = generateDescription(repo);
-        const imgUrl = getPreviewImage(repo);
+        const desc = getDescription(repo);
+        const img = getImage(repo);
         const lang = repo.language || 'Web';
         const dotColor = LANG_COLORS[repo.language] || '#6366f1';
-        const updated = new Date(repo.updated_at).toLocaleDateString('de-DE');
 
         return `
-          <a class="card" href="${url}" target="_blank" rel="noopener">
+          <article class="card" onclick="openDetailModal('${repo.name}')">
             <div class="card-image-wrap">
-              <img src="${imgUrl}" alt="Vorschau von ${title}" loading="lazy">
+              <img src="${img}" alt="${title}" loading="lazy">
             </div>
             <div class="card-body">
               <div class="card-title-row">
                 <h2 class="card-title">${title}</h2>
-                <span class="arrow">↗</span>
+                <span class="card-badge">Details</span>
               </div>
               <p class="card-desc">${desc}</p>
               <div class="card-footer">
@@ -315,44 +695,178 @@
                   <span class="lang-dot" style="background: ${dotColor};"></span>
                   ${lang}
                 </span>
-                <span>Update: ${updated}</span>
+                <div class="card-stats">
+                  <span>★ ${repo.stargazers_count}</span>
+                  <span>⑂ ${repo.forks_count}</span>
+                </div>
               </div>
             </div>
-          </a>
+          </article>
         `;
       }).join('');
     }
 
-    async function loadProjects() {
-      // 1. Sofort aus dem Cache laden, falls vorhanden (0ms Ladezeit)
-      const cached = localStorage.getItem(CACHE_KEY);
+    // DETAIL MODAL ÖFFNEN & LIVE-SPRACHEN LADEN
+    async function openDetailModal(repoName) {
+      const repo = allRepos.find(r => r.name === repoName);
+      if (!repo) return;
+
+      const liveUrl = repo.homepage || `https://${USERNAME}.github.io/${repo.name}/`;
+      document.getElementById('d-img').src = getImage(repo);
+      document.getElementById('d-title').textContent = formatTitle(repo.name);
+      document.getElementById('d-repo-name').textContent = `${USERNAME}/${repo.name}`;
+      document.getElementById('d-license').textContent = repo.license?.spdx_id || 'Open Source';
+      document.getElementById('d-desc').textContent = getDescription(repo);
+      document.getElementById('d-stars').textContent = repo.stargazers_count;
+      document.getElementById('d-forks').textContent = repo.forks_count;
+      document.getElementById('d-issues').textContent = repo.open_issues_count;
+      document.getElementById('d-size').textContent = `${repo.size} KB`;
+      document.getElementById('d-updated').textContent = new Date(repo.updated_at).toLocaleDateString('de-DE');
+      document.getElementById('d-live-btn').href = liveUrl;
+      document.getElementById('d-repo-btn').href = repo.html_url;
+
+      const bar = document.getElementById('d-lang-bar');
+      const legend = document.getElementById('d-lang-legend');
+      bar.innerHTML = '<div style="width:100%; background:#334155;"></div>';
+      legend.innerHTML = '<span style="color:var(--text-muted)">Lade Sprach-Statistiken...</span>';
+
+      document.getElementById('detail-modal').classList.add('open');
+
+      try {
+        const res = await fetch(repo.languages_url);
+        const langs = await res.json();
+        const total = Object.values(langs).reduce((a, b) => a + b, 0);
+
+        if (total === 0) {
+          legend.innerHTML = '<span>Keine Sprachdaten verfügbar</span>';
+          return;
+        }
+
+        const entries = Object.entries(langs).map(([name, bytes]) => ({
+          name,
+          pct: ((bytes / total) * 100).toFixed(1),
+          color: LANG_COLORS[name] || '#818cf8'
+        }));
+
+        bar.innerHTML = entries.map(e =>
+          `<div style="width:${e.pct}%; background:${e.color};" title="${e.name}: ${e.pct}%"></div>`
+        ).join('');
+
+        legend.innerHTML = entries.map(e => `
+          <span class="lang-legend-item">
+            <span class="lang-dot" style="background:${e.color};"></span>
+            <strong>${e.name}</strong> ${e.pct}%
+          </span>
+        `).join('');
+      } catch (e) {
+        legend.innerHTML = '<span>Sprachdaten konnten nicht geladen werden.</span>';
+      }
+    }
+
+    // ADMIN BACKEND FUNKTIONEN
+    function openAdminModal() {
+      const list = document.getElementById('admin-list');
+      list.innerHTML = allRepos.map(repo => {
+        const isVisible = !siteConfig.hidden.includes(repo.name);
+        const customDesc = siteConfig.overrides?.[repo.name]?.description || '';
+        const customImg = siteConfig.overrides?.[repo.name]?.image || '';
+
+        return `
+          <div class="admin-item">
+            <div class="admin-item-top">
+              <div>
+                <strong>${formatTitle(repo.name)}</strong>
+                <span style="color: var(--text-muted); font-size: 0.82rem; margin-left: 0.5rem;">(${repo.name})</span>
+              </div>
+              <label style="display:flex; align-items:center; gap:0.6rem; font-size:0.85rem;">
+                <span>${isVisible ? 'Sichtbar' : 'Ausgeblendet'}</span>
+                <span class="switch">
+                  <input type="checkbox" ${isVisible ? 'checked' : ''} onchange="toggleRepoVisibility('${repo.name}', this.checked)">
+                  <span class="slider"></span>
+                </span>
+              </label>
+            </div>
+            <div class="admin-inputs">
+              <input class="admin-input" type="text" placeholder="Eigene Beschreibung (optional)" value="${customDesc.replace(/"/g, '&quot;')}" onchange="updateOverride('${repo.name}', 'description', this.value)">
+              <input class="admin-input" type="text" placeholder="Eigene Bild-URL (optional)" value="${customImg.replace(/"/g, '&quot;')}" onchange="updateOverride('${repo.name}', 'image', this.value)">
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('admin-modal').classList.add('open');
+    }
+
+    function toggleRepoVisibility(repoName, visible) {
+      if (visible) {
+        siteConfig.hidden = siteConfig.hidden.filter(n => n !== repoName);
+      } else if (!siteConfig.hidden.includes(repoName)) {
+        siteConfig.hidden.push(repoName);
+      }
+      saveLocalConfig();
+      openAdminModal();
+    }
+
+    function updateOverride(repoName, field, value) {
+      if (!siteConfig.overrides[repoName]) siteConfig.overrides[repoName] = {};
+      siteConfig.overrides[repoName][field] = value;
+      saveLocalConfig();
+    }
+
+    function downloadConfig() {
+      const blob = new Blob([JSON.stringify(siteConfig, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'config.json';
+      a.click();
+    }
+
+    function resetConfig() {
+      localStorage.removeItem(CONFIG_STORAGE_KEY);
+      siteConfig = { hidden: [], overrides: {} };
+      saveLocalConfig();
+      openAdminModal();
+    }
+
+    function closeModals() {
+      document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('open'));
+    }
+
+    document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) closeModals();
+      });
+    });
+
+    async function init() {
+      await loadConfig();
+
+      const cached = localStorage.getItem(REPO_CACHE_KEY);
       if (cached) {
         try {
-          renderRepos(JSON.parse(cached));
+          allRepos = JSON.parse(cached);
+          renderFilters();
+          renderGrid();
         } catch (e) {}
       }
 
-      // 2. Im Hintergrund frische Daten von GitHub holen
       try {
-        const response = await fetch(`https://api.github.com/users/${USERNAME}/repos?per_page=100&sort=updated`);
-        if (!response.ok) throw new Error('API Limit');
-        const allRepos = await response.json();
-
-        const pagesRepos = allRepos.filter(
-          repo => repo.has_pages && repo.name.toLowerCase() !== `${USERNAME}.github.io`
-        );
-
-        localStorage.setItem(CACHE_KEY, JSON.stringify(pagesRepos));
-        renderRepos(pagesRepos);
-      } catch (err) {
-        if (!cached) {
+        const res = await fetch(`https://api.github.com/users/${USERNAME}/repos?per_page=100&sort=updated`);
+        if (!res.ok) throw new Error('API Error');
+        const data = await res.json();
+        allRepos = data.filter(r => r.has_pages && r.name.toLowerCase() !== `${USERNAME}.github.io`);
+        localStorage.setItem(REPO_CACHE_KEY, JSON.stringify(allRepos));
+        renderFilters();
+        renderGrid();
+      } catch (e) {
+        if (allRepos.length === 0) {
           document.getElementById('projects-grid').innerHTML =
-            '<p style="grid-column: 1/-1; text-align: center; color: #f87171;">Projekte konnten gerade nicht geladen werden. Bitte Seite kurz neu laden.</p>';
+            '<p style="grid-column: 1/-1; text-align: center; color: #f87171;">Projekte konnten nicht geladen werden.</p>';
         }
       }
     }
 
-    loadProjects();
+    init();
   </script>
 </body>
 </html>
