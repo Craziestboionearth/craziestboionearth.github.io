@@ -6,9 +6,8 @@
   <title>craziestboionearth · Portfolio & Projekte</title>
   <style>
     :root {
-      --bg: #04060c;
-      --surface-solid: #0b101d;
-      --border: rgba(255, 255, 255, 0.14);
+      --bg: #05070d;
+      --surface-solid: #0c111e;
       --text: #f8fafc;
       --text-muted: #94a3b8;
       --accent: #6366f1;
@@ -38,7 +37,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Hintergrund mit kontrastreichen Lichtformen, damit die Glas-Brechung sichtbar wird */
+    /* Edler, ruhiger Aurora-Hintergrund ohne störendes Grid */
     .bg-canvas {
       position: fixed;
       inset: 0;
@@ -47,84 +46,49 @@
       pointer-events: none;
     }
 
-    .bg-grid {
-      position: absolute;
-      inset: 0;
-      background-image: 
-        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-      background-size: 52px 52px;
-      mask-image: radial-gradient(ellipse at 50% 22%, black 35%, transparent 82%);
-    }
-
     .bg-horizon {
       position: absolute;
-      top: -220px;
+      top: -240px;
       left: 50%;
       transform: translateX(-50%);
-      width: 1100px;
-      height: 520px;
-      background: radial-gradient(ellipse at center, rgba(99, 102, 241, 0.34) 0%, rgba(168, 85, 247, 0.18) 45%, transparent 72%);
-      filter: blur(36px);
+      width: 1150px;
+      height: 540px;
+      background: radial-gradient(ellipse at center, rgba(99, 102, 241, 0.25) 0%, rgba(168, 85, 247, 0.12) 48%, transparent 74%);
+      filter: blur(50px);
     }
 
     .orb {
       position: absolute;
       border-radius: 50%;
-      filter: blur(85px);
-      opacity: 0.48;
+      filter: blur(120px);
+      opacity: 0.35;
       animation: floatOrb 22s ease-in-out infinite alternate;
     }
 
-    .orb-1 { width: 500px; height: 500px; background: var(--accent); top: -120px; left: 8%; }
-    .orb-2 { width: 450px; height: 450px; background: var(--accent-2); top: 18%; right: 6%; animation-delay: -7s; }
-    .orb-3 { width: 420px; height: 420px; background: var(--accent-3); bottom: -120px; left: 32%; animation-delay: -14s; }
+    .orb-1 { width: 520px; height: 520px; background: var(--accent); top: -120px; left: 8%; }
+    .orb-2 { width: 460px; height: 460px; background: var(--accent-2); top: 22%; right: 6%; animation-delay: -7s; }
+    .orb-3 { width: 420px; height: 420px; background: var(--accent-3); bottom: -140px; left: 32%; animation-delay: -14s; }
 
     @keyframes floatOrb {
       0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(45px, 30px) scale(1.1); }
+      100% { transform: translate(40px, 28px) scale(1.08); }
     }
 
-    /* ============================================================
-       LAYER 1: LIQUID GLASS CSS (funktioniert in allen Browsern)
-       Niedriger Blur-Radius + Specular Rim Highlights
-       ============================================================ */
+    /* Echtes Dark Liquid Glass (visionOS-Style: tief, glänzend, gestochen scharf) */
     .liquid-glass {
       position: relative;
       background: linear-gradient(
-        145deg,
-        rgba(255, 255, 255, 0.11) 0%,
-        rgba(255, 255, 255, 0.04) 50%,
-        rgba(255, 255, 255, 0.08) 100%
+        160deg,
+        rgba(24, 33, 56, 0.72) 0%,
+        rgba(12, 17, 30, 0.82) 100%
       );
-      -webkit-backdrop-filter: blur(6px) saturate(165%);
-      backdrop-filter: blur(6px) saturate(165%);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.13);
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.52),      /* scharfe obere Lichtkante */
-        inset 0 -1px 0 rgba(255, 255, 255, 0.14),     /* sanfte untere Reflexion */
-        inset 0 0 18px rgba(255, 255, 255, 0.05),     /* innerer Glas-Schimmer */
-        0 18px 40px -12px rgba(0, 0, 0, 0.65);        /* äußerer Tiefenschatten */
-    }
-
-    /* LAYER 2 & 3: Echte SVG-Lichtbrechung (per JS nur in Chromium aktiviert) */
-    html.has-liquid-refraction .liquid-refract-pill {
-      -webkit-backdrop-filter: url(#lg-filter-pill) blur(4px) saturate(175%);
-      backdrop-filter: url(#lg-filter-pill) blur(4px) saturate(175%);
-    }
-
-    html.has-liquid-refraction .liquid-refract-bar {
-      -webkit-backdrop-filter: url(#lg-filter-bar) blur(5px) saturate(175%);
-      backdrop-filter: url(#lg-filter-bar) blur(5px) saturate(175%);
-    }
-
-    /* Fallback für Barrierefreiheit (reduzierte Transparenz / hoher Kontrast) */
-    @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-      .liquid-glass {
-        background: rgba(13, 19, 34, 0.96) !important;
-        backdrop-filter: none !important;
-        -webkit-backdrop-filter: none !important;
-      }
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.28),
+        inset 0 -1px 0 0 rgba(255, 255, 255, 0.06),
+        0 20px 44px -14px rgba(0, 0, 0, 0.75);
     }
 
     .container {
@@ -137,11 +101,11 @@
     header {
       text-align: center;
       margin-bottom: 3.75rem;
-      animation: heroEntrance 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+      animation: heroEntrance 0.8s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     @keyframes heroEntrance {
-      from { opacity: 0; transform: translateY(-20px) scale(0.98); }
+      from { opacity: 0; transform: translateY(-18px) scale(0.98); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
@@ -153,11 +117,14 @@
       border-radius: 999px;
       margin-bottom: 1.5rem;
       user-select: none;
-      transition: transform 0.25s, border-color 0.3s;
+      transition: transform 0.25s, border-color 0.3s, box-shadow 0.3s;
     }
 
     .profile-pill:hover {
-      border-color: rgba(255, 255, 255, 0.38);
+      border-color: rgba(255, 255, 255, 0.3);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.42),
+        0 12px 30px -8px rgba(99, 102, 241, 0.35);
       transform: translateY(-1px);
     }
 
@@ -165,7 +132,7 @@
       width: 28px;
       height: 28px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.3);
     }
 
     .live-pulse {
@@ -187,7 +154,7 @@
       font-weight: 700;
       letter-spacing: 0.09em;
       text-transform: uppercase;
-      color: #eef2ff;
+      color: #e0e7ff;
     }
 
     h1 {
@@ -195,7 +162,7 @@
       font-weight: 850;
       letter-spacing: -0.04em;
       line-height: 1.06;
-      background: linear-gradient(125deg, #ffffff 10%, #e0e7ff 45%, #818cf8 75%, #38bdf8 100%);
+      background: linear-gradient(125deg, #ffffff 12%, #e0e7ff 48%, #818cf8 78%, #38bdf8 100%);
       background-size: 200% auto;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -227,7 +194,7 @@
 
     .hero-metrics strong { color: #fff; font-weight: 700; }
 
-    /* Liquid Glass Filter- & Suchleiste */
+    /* Filter- & Suchleiste */
     .controls {
       display: flex;
       flex-wrap: wrap;
@@ -250,15 +217,15 @@
       left: 0.95rem;
       top: 50%;
       transform: translateY(-50%);
-      color: #cbd5e1;
+      color: var(--text-muted);
       font-size: 0.95rem;
       pointer-events: none;
     }
 
     .search-box {
-      background: rgba(4, 6, 12, 0.45);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      background: rgba(5, 8, 16, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
       border-radius: 14px;
       padding: 0.62rem 1rem 0.62rem 2.45rem;
       color: var(--text);
@@ -269,9 +236,9 @@
     }
 
     .search-box:focus {
-      background: rgba(4, 6, 12, 0.65);
-      border-color: rgba(255, 255, 255, 0.45);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 0 0 3px rgba(99, 102, 241, 0.25);
+      background: rgba(5, 8, 16, 0.85);
+      border-color: rgba(129, 140, 248, 0.55);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.22);
     }
 
     .filter-pills {
@@ -281,27 +248,27 @@
     }
 
     .pill {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
-      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      color: #cbd5e1;
       padding: 0.44rem 1rem;
       border-radius: 999px;
       font-size: 0.84rem;
       font-weight: 500;
-      transition: all 0.24s ease;
+      transition: all 0.22s ease;
     }
 
     .pill:hover {
-      background: rgba(255, 255, 255, 0.14);
-      border-color: rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.11);
+      border-color: rgba(255, 255, 255, 0.26);
       color: #fff;
     }
 
     .pill.active {
-      background: linear-gradient(135deg, rgba(99, 102, 241, 0.85), rgba(168, 85, 247, 0.85));
-      border-color: rgba(255, 255, 255, 0.45);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 4px 18px rgba(99, 102, 241, 0.45);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border-color: rgba(255, 255, 255, 0.35);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 4px 16px rgba(99, 102, 241, 0.4);
       color: #fff;
     }
 
@@ -339,7 +306,7 @@
       inset: 0;
       background: radial-gradient(
         480px circle at var(--mouse-x) var(--mouse-y),
-        rgba(255, 255, 255, 0.16),
+        rgba(129, 140, 248, 0.18),
         transparent 42%
       );
       opacity: 0;
@@ -359,7 +326,7 @@
       background: linear-gradient(
         115deg,
         transparent 0%,
-        rgba(255, 255, 255, 0.12) 50%,
+        rgba(255, 255, 255, 0.08) 50%,
         transparent 100%
       );
       transform: skewX(-20deg);
@@ -372,12 +339,12 @@
     .card:hover::after { left: 160%; }
 
     .card:hover {
-      border-color: rgba(255, 255, 255, 0.42);
+      border-color: rgba(255, 255, 255, 0.32);
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.75),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.2),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.45),
+        inset 0 -1px 0 0 rgba(255, 255, 255, 0.12),
         0 30px 60px -18px rgba(0, 0, 0, 0.88),
-        0 0 34px rgba(99, 102, 241, 0.28);
+        0 0 32px rgba(99, 102, 241, 0.24);
     }
 
     /* Live-Screenshot Container */
@@ -385,17 +352,17 @@
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 10;
-      background: rgba(7, 11, 20, 0.75);
+      background: #070b14;
       overflow: hidden;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
 
     .browser-bar {
       position: relative;
       z-index: 3;
       height: 27px;
-      background: rgba(9, 14, 26, 0.85);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(9, 14, 26, 0.94);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
       display: flex;
       align-items: center;
       padding: 0 12px;
@@ -450,7 +417,7 @@
       position: absolute;
       inset: 0;
       z-index: 2;
-      background: linear-gradient(to bottom, transparent 62%, rgba(4, 6, 12, 0.55));
+      background: linear-gradient(to bottom, transparent 62%, rgba(5, 7, 13, 0.55));
     }
 
     .card-body {
@@ -477,16 +444,16 @@
       font-weight: 600;
       padding: 0.25rem 0.72rem;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
-      color: #eef2ff;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      color: #e0e7ff;
       transition: background 0.25s, color 0.25s, border-color 0.25s;
     }
 
     .card:hover .card-badge {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      border-color: rgba(255, 255, 255, 0.45);
+      border-color: rgba(255, 255, 255, 0.35);
       color: #fff;
     }
 
@@ -508,7 +475,7 @@
       font-size: 0.82rem;
       color: #cbd5e1;
       padding-top: 0.95rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
     }
 
     .lang-tag { display: inline-flex; align-items: center; gap: 0.45rem; font-weight: 600; color: #f8fafc; }
@@ -519,7 +486,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 4, 9, 0.78);
+      background: rgba(2, 4, 9, 0.82);
       backdrop-filter: blur(14px);
       display: none;
       align-items: center;
@@ -537,15 +504,14 @@
 
     .modal {
       background: linear-gradient(
-        155deg,
-        rgba(22, 30, 52, 0.86) 0%,
-        rgba(11, 16, 29, 0.92) 100%
+        160deg,
+        rgba(22, 30, 52, 0.92) 0%,
+        rgba(11, 16, 29, 0.96) 100%
       );
-      backdrop-filter: blur(18px) saturate(160%);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.48),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.32),
         0 38px 90px rgba(0, 0, 0, 0.92),
         0 0 45px rgba(99, 102, 241, 0.2);
       border-radius: 26px;
@@ -569,10 +535,10 @@
       width: 38px;
       height: 38px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      background: rgba(15, 23, 42, 0.72);
-      backdrop-filter: blur(8px);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(12, 17, 30, 0.85);
+      backdrop-filter: blur(12px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
       color: #fff;
       font-size: 1.15rem;
       z-index: 20;
@@ -590,7 +556,7 @@
     .detail-hero-wrap {
       width: 100%;
       aspect-ratio: 16 / 9;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
       background: #070b14;
       position: relative;
       overflow: hidden;
@@ -624,17 +590,17 @@
     }
 
     .stat-box {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
       border-radius: 15px;
       padding: 0.95rem 1.05rem;
       transition: border-color 0.2s, background 0.2s;
     }
 
     .stat-box:hover {
-      border-color: rgba(255, 255, 255, 0.32);
-      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.26);
+      background: rgba(255, 255, 255, 0.07);
     }
 
     .stat-label { font-size: 0.76rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
@@ -679,21 +645,21 @@
       font-weight: 600;
       font-size: 0.95rem;
       text-decoration: none;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
       transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
     }
 
     .btn:hover { transform: translateY(-2px); }
     .btn-primary {
-      background: linear-gradient(135deg, rgba(99, 102, 241, 0.9), rgba(168, 85, 247, 0.9));
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #fff;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 8px 24px rgba(99, 102, 241, 0.4);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 8px 24px rgba(99, 102, 241, 0.4);
     }
-    .btn-primary:hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 12px 32px rgba(99, 102, 241, 0.58); }
-    .btn-secondary { background: rgba(255, 255, 255, 0.08); color: #fff; }
-    .btn-secondary:hover { background: rgba(255, 255, 255, 0.14); }
-    .btn-success { background: var(--success); color: #052e16; border-color: rgba(255, 255, 255, 0.4); }
+    .btn-primary:hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 12px 32px rgba(99, 102, 241, 0.58); }
+    .btn-secondary { background: rgba(255, 255, 255, 0.07); color: #fff; }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.13); }
+    .btn-success { background: var(--success); color: #052e16; border-color: rgba(255, 255, 255, 0.35); }
 
     /* Admin Backend */
     .admin-modal { max-width: 880px; padding: 2.1rem; }
@@ -706,8 +672,8 @@
       flex-wrap: wrap;
       gap: 0.75rem;
       background: rgba(99, 102, 241, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
       padding: 1rem 1.2rem;
       border-radius: 16px;
       margin-bottom: 1.5rem;
@@ -719,8 +685,8 @@
 
     .admin-item {
       background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
       border-radius: 16px;
       padding: 1.15rem;
       display: grid;
@@ -743,7 +709,7 @@
     @media (max-width: 640px) { .admin-inputs { grid-template-columns: 1fr; } }
 
     .admin-input {
-      background: rgba(5, 8, 17, 0.7);
+      background: rgba(5, 8, 17, 0.75);
       border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 9px;
       padding: 0.6rem 0.8rem;
@@ -766,12 +732,12 @@
     input:checked + .slider:before { transform: translateX(20px); }
 
     .skeleton {
-      background: linear-gradient(90deg, rgba(255,255,255,0.05) 25%, rgba(255,255,255,0.12) 50%, rgba(255,255,255,0.05) 75%);
+      background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(255,255,255,0.09) 50%, rgba(255,255,255,0.04) 75%);
       background-size: 200% 100%;
       animation: shimmer 1.5s infinite;
       border-radius: 24px;
       height: 375px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.12);
     }
 
     @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
@@ -782,23 +748,8 @@
   </style>
 </head>
 <body>
-  <!-- SVG REFRACTION FILTER (Layer 2 für echte Lichtbrechung in Chromium) -->
-  <svg width="0" height="0" style="position:fixed; pointer-events:none;" aria-hidden="true">
-    <defs>
-      <filter id="lg-filter-pill" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
-        <feImage id="lg-map-pill" x="0" y="0" width="260" height="42" result="map" />
-        <feDisplacementMap in="SourceGraphic" in2="map" scale="28" xChannelSelector="R" yChannelSelector="G" />
-      </filter>
-      <filter id="lg-filter-bar" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
-        <feImage id="lg-map-bar" x="0" y="0" width="1160" height="68" result="map" />
-        <feDisplacementMap in="SourceGraphic" in2="map" scale="34" xChannelSelector="R" yChannelSelector="G" />
-      </filter>
-    </defs>
-  </svg>
-
   <div class="bg-canvas">
     <div class="bg-horizon"></div>
-    <div class="bg-grid"></div>
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
     <div class="orb orb-3"></div>
@@ -806,7 +757,7 @@
 
   <div class="container">
     <header>
-      <div id="secret-badge" class="profile-pill liquid-glass liquid-refract-pill">
+      <div id="secret-badge" class="profile-pill liquid-glass">
         <img class="profile-avatar" src="https://github.com/craziestboionearth.png?size=64" alt="Avatar">
         <span class="live-pulse"></span>
         <span class="secret-trigger-text">craziestboionearth · Showcase</span>
@@ -820,7 +771,7 @@
       </div>
     </header>
 
-    <div id="controls-bar" class="controls liquid-glass liquid-refract-bar">
+    <div id="controls-bar" class="controls liquid-glass">
       <div class="search-wrap">
         <span class="search-icon">⌕</span>
         <input type="text" id="search-input" class="search-box" placeholder="Projekt suchen...">
@@ -916,114 +867,8 @@
   </div>
 
   <script>
-    /* ============================================================
-       LIQUID GLASS: Signed-Distance-Field Displacement Map Generator
-       (erzeugt die echte Rand-Lichtbrechung wie bei liquidglassdesign.com)
-       ============================================================ */
-    function makeDisplacementMap(w, h, r, bezel) {
-      const canvas = document.createElement('canvas');
-      canvas.width = Math.max(1, Math.round(w));
-      canvas.height = Math.max(1, Math.round(h));
-      const ctx = canvas.getContext('2d');
-      const img = ctx.createImageData(canvas.width, canvas.height);
-      const data = img.data;
-
-      const cw = canvas.width;
-      const ch = canvas.height;
-      const rad = Math.min(r, cw / 2, ch / 2);
-      const hw = cw / 2 - rad;
-      const hh = ch / 2 - rad;
-
-      for (let y = 0; y < ch; y++) {
-        for (let x = 0; x < cw; x++) {
-          const px = x + 0.5 - cw / 2;
-          const py = y + 0.5 - ch / 2;
-
-          const qx = Math.abs(px) - hw;
-          const qy = Math.abs(py) - hh;
-          const ox = Math.max(qx, 0);
-          const oy = Math.max(qy, 0);
-          const outside = Math.hypot(ox, oy);
-          const inside = Math.min(Math.max(qx, qy), 0);
-          const sdf = outside + inside - rad; // < 0 innerhalb der Form
-
-          let dx = 0;
-          let dy = 0;
-
-          if (sdf < 0 && sdf > -bezel) {
-            // Normalenvektor der abgerundeten Kante bestimmen
-            let nx = 0;
-            let ny = 0;
-            if (outside > 0) {
-              nx = (Math.sign(px) * ox) / outside;
-              ny = (Math.sign(py) * oy) / outside;
-            } else if (qx > qy) {
-              nx = Math.sign(px);
-            } else {
-              ny = Math.sign(py);
-            }
-
-            // Quadratischer Abfall: Mitte bleibt flach (128), stärkste Brechung am Rand
-            const t = 1 + sdf / bezel; // 0 innen, 1 direkt am Rand
-            const strength = t * t;
-            dx = -nx * strength;
-            dy = -ny * strength;
-          }
-
-          const idx = (y * cw + x) * 4;
-          data[idx] = Math.round(128 + dx * 127);     // R = horizontale Verschiebung
-          data[idx + 1] = Math.round(128 + dy * 127); // G = vertikale Verschiebung
-          data[idx + 2] = 128;
-          data[idx + 3] = 255;
-        }
-      }
-
-      ctx.putImageData(img, 0, 0);
-      return canvas.toDataURL('image/png');
-    }
-
-    function updateLiquidRefractionMaps() {
-      // Nur in Chromium-Browsern aktivieren (Safari & Firefox bleiben sauber auf Layer 1)
-      const isChromium = !!window.chrome && !navigator.userAgent.includes('Firefox');
-      if (!isChromium) return;
-
-      document.documentElement.classList.add('has-liquid-refraction');
-
-      const pillEl = document.getElementById('secret-badge');
-      const pillMap = document.getElementById('lg-map-pill');
-      if (pillEl && pillMap) {
-        const w = Math.round(pillEl.offsetWidth);
-        const h = Math.round(pillEl.offsetHeight);
-        if (w > 0 && h > 0) {
-          pillMap.setAttribute('width', w);
-          pillMap.setAttribute('height', h);
-          pillMap.setAttribute('href', makeDisplacementMap(w, h, h / 2, 16));
-        }
-      }
-
-      const barEl = document.getElementById('controls-bar');
-      const barMap = document.getElementById('lg-map-bar');
-      if (barEl && barMap) {
-        const w = Math.round(barEl.offsetWidth);
-        const h = Math.round(barEl.offsetHeight);
-        if (w > 0 && h > 0) {
-          barMap.setAttribute('width', w);
-          barMap.setAttribute('height', h);
-          barMap.setAttribute('href', makeDisplacementMap(w, h, 22, 22));
-        }
-      }
-    }
-
-    window.addEventListener('resize', () => {
-      scaleAllIframes();
-      updateLiquidRefractionMaps();
-    });
-
-    /* ============================================================
-       PORTFOLIO LOGIK, LIVE-PREVIEWS & VERSTECKTES BACKEND
-       ============================================================ */
     const USERNAME = 'craziestboionearth';
-    const REPO_CACHE_KEY = `gh_repos_${USERNAME}_v5`;
+    const REPO_CACHE_KEY = `gh_repos_${USERNAME}_v6`;
     const CONFIG_STORAGE_KEY = `gh_admin_config_${USERNAME}_v1`;
 
     const LANG_COLORS = {
@@ -1056,6 +901,8 @@
       if (e.key === 'Escape') closeModals();
     });
 
+    window.addEventListener('resize', scaleAllIframes);
+
     async function loadConfig() {
       try {
         const res = await fetch(`./config.json?t=${Date.now()}`);
@@ -1078,7 +925,6 @@
       updateMetrics();
       renderFilters();
       renderGrid();
-      requestAnimationFrame(updateLiquidRefractionMaps);
     }
 
     function updateMetrics() {
@@ -1146,7 +992,6 @@
       container.innerHTML = langs.map(lang => `
         <button class="pill ${activeLang === lang ? 'active' : ''}" onclick="setLangFilter('${lang}')">${lang}</button>
       `).join('');
-      requestAnimationFrame(updateLiquidRefractionMaps);
     }
 
     function setLangFilter(lang) {
@@ -1377,7 +1222,6 @@
     });
 
     async function init() {
-      updateLiquidRefractionMaps();
       await loadConfig();
 
       const cached = localStorage.getItem(REPO_CACHE_KEY);
