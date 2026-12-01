@@ -6,20 +6,21 @@
   <title>craziestboionearth · Portfolio & Projekte</title>
   <style>
     :root {
-      --bg: #05070d;
-      --surface-solid: #0c111e;
+      --bg: #04060c;
+      --surface-solid: #0b101d;
       --text: #f8fafc;
       --text-muted: #94a3b8;
       --accent: #6366f1;
       --accent-2: #a855f7;
       --accent-3: #38bdf8;
+      --gold: #f59e0b;
       --success: #10b981;
       --custom-cursor: url('./cursor.cur'), auto;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html, body, a, button, .card, .pill, .btn, .modal-close, .slider, .profile-pill {
+    html, body, a, button, select, .card, .featured-card, .pill, .btn, .modal-close, .slider, .profile-pill, .cmd-item {
       cursor: var(--custom-cursor);
     }
 
@@ -37,7 +38,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Edler, ruhiger Aurora-Hintergrund ohne störendes Grid */
+    /* Ruhiger, tiefer Aurora-Hintergrund */
     .bg-canvas {
       position: fixed;
       inset: 0;
@@ -48,39 +49,39 @@
 
     .bg-horizon {
       position: absolute;
-      top: -240px;
+      top: -250px;
       left: 50%;
       transform: translateX(-50%);
-      width: 1150px;
-      height: 540px;
-      background: radial-gradient(ellipse at center, rgba(99, 102, 241, 0.25) 0%, rgba(168, 85, 247, 0.12) 48%, transparent 74%);
-      filter: blur(50px);
+      width: 1200px;
+      height: 560px;
+      background: radial-gradient(ellipse at center, rgba(99, 102, 241, 0.26) 0%, rgba(168, 85, 247, 0.12) 48%, transparent 74%);
+      filter: blur(55px);
     }
 
     .orb {
       position: absolute;
       border-radius: 50%;
-      filter: blur(120px);
-      opacity: 0.35;
+      filter: blur(125px);
+      opacity: 0.36;
       animation: floatOrb 22s ease-in-out infinite alternate;
     }
 
-    .orb-1 { width: 520px; height: 520px; background: var(--accent); top: -120px; left: 8%; }
-    .orb-2 { width: 460px; height: 460px; background: var(--accent-2); top: 22%; right: 6%; animation-delay: -7s; }
-    .orb-3 { width: 420px; height: 420px; background: var(--accent-3); bottom: -140px; left: 32%; animation-delay: -14s; }
+    .orb-1 { width: 540px; height: 540px; background: var(--accent); top: -120px; left: 6%; }
+    .orb-2 { width: 480px; height: 480px; background: var(--accent-2); top: 22%; right: 5%; animation-delay: -7s; }
+    .orb-3 { width: 440px; height: 440px; background: var(--accent-3); bottom: -140px; left: 32%; animation-delay: -14s; }
 
     @keyframes floatOrb {
       0% { transform: translate(0, 0) scale(1); }
       100% { transform: translate(40px, 28px) scale(1.08); }
     }
 
-    /* Echtes Dark Liquid Glass (visionOS-Style: tief, glänzend, gestochen scharf) */
+    /* Dark Liquid Glass System */
     .liquid-glass {
       position: relative;
       background: linear-gradient(
         160deg,
         rgba(24, 33, 56, 0.72) 0%,
-        rgba(12, 17, 30, 0.82) 100%
+        rgba(11, 16, 29, 0.84) 100%
       );
       -webkit-backdrop-filter: blur(24px) saturate(180%);
       backdrop-filter: blur(24px) saturate(180%);
@@ -88,19 +89,19 @@
       box-shadow:
         inset 0 1px 0 0 rgba(255, 255, 255, 0.28),
         inset 0 -1px 0 0 rgba(255, 255, 255, 0.06),
-        0 20px 44px -14px rgba(0, 0, 0, 0.75);
+        0 20px 44px -14px rgba(0, 0, 0, 0.78);
     }
 
     .container {
-      max-width: 1220px;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 4.5rem 1.5rem 5.5rem;
+      padding: 4.25rem 1.5rem 5.5rem;
     }
 
     /* Hero Header */
     header {
       text-align: center;
-      margin-bottom: 3.75rem;
+      margin-bottom: 3.5rem;
       animation: heroEntrance 0.8s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
@@ -115,7 +116,7 @@
       gap: 0.7rem;
       padding: 0.4rem 1.15rem 0.4rem 0.48rem;
       border-radius: 999px;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.45rem;
       user-select: none;
       transition: transform 0.25s, border-color 0.3s, box-shadow 0.3s;
     }
@@ -158,7 +159,7 @@
     }
 
     h1 {
-      font-size: clamp(2.6rem, 6vw, 4.35rem);
+      font-size: clamp(2.6rem, 6vw, 4.4rem);
       font-weight: 850;
       letter-spacing: -0.04em;
       line-height: 1.06;
@@ -167,7 +168,7 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       animation: titleShimmer 9s ease-in-out infinite alternate;
-      margin-bottom: 1.1rem;
+      margin-bottom: 1.05rem;
     }
 
     @keyframes titleShimmer {
@@ -178,15 +179,17 @@
     header p {
       color: var(--text-muted);
       font-size: 1.14rem;
-      max-width: 580px;
-      margin: 0 auto 1.85rem;
+      max-width: 590px;
+      margin: 0 auto 1.75rem;
     }
 
     .hero-metrics {
       display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
       align-items: center;
-      gap: 1.5rem;
-      padding: 0.65rem 1.55rem;
+      gap: 1.25rem;
+      padding: 0.62rem 1.5rem;
       border-radius: 999px;
       font-size: 0.88rem;
       color: #cbd5e1;
@@ -194,22 +197,141 @@
 
     .hero-metrics strong { color: #fff; font-weight: 700; }
 
-    /* Filter- & Suchleiste */
+    .kbd-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.18rem 0.55rem;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.75rem;
+      color: #e0e7ff;
+      font-weight: 600;
+    }
+
+    /* Featured Spotlight Card */
+    .featured-wrap {
+      margin-bottom: 2.6rem;
+      display: none;
+    }
+
+    .featured-wrap.visible { display: block; }
+
+    .featured-card {
+      border-radius: 26px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      transition: transform 0.28s ease, border-color 0.3s, box-shadow 0.3s;
+    }
+
+    @media (max-width: 880px) {
+      .featured-card { grid-template-columns: 1fr; }
+    }
+
+    .featured-card:hover {
+      border-color: rgba(129, 140, 248, 0.45);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.4),
+        0 30px 65px -16px rgba(0, 0, 0, 0.9),
+        0 0 36px rgba(99, 102, 241, 0.25);
+    }
+
+    .featured-preview {
+      position: relative;
+      min-height: 290px;
+      background: #070b14;
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+
+    @media (max-width: 880px) {
+      .featured-preview {
+        aspect-ratio: 16 / 10;
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+    }
+
+    .featured-body {
+      padding: 2.1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .featured-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      width: fit-content;
+      padding: 0.28rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.32);
+    }
+
+    .featured-title {
+      font-size: 1.85rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    .featured-desc {
+      color: #cbd5e1;
+      font-size: 0.98rem;
+      line-height: 1.65;
+    }
+
+    .featured-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .featured-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.4rem;
+    }
+
+    /* Filter-, Such- und Sortierleiste */
     .controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 1rem;
+      gap: 0.9rem;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 2.6rem;
+      margin-bottom: 2.5rem;
       padding: 0.85rem 1.15rem;
       border-radius: 22px;
+    }
+
+    .controls-left {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      flex: 1;
+      min-width: 260px;
     }
 
     .search-wrap {
       position: relative;
       width: 100%;
-      max-width: 315px;
+      max-width: 290px;
     }
 
     .search-icon {
@@ -223,22 +345,46 @@
     }
 
     .search-box {
-      background: rgba(5, 8, 16, 0.65);
+      background: rgba(5, 8, 16, 0.68);
       border: 1px solid rgba(255, 255, 255, 0.12);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
       border-radius: 14px;
-      padding: 0.62rem 1rem 0.62rem 2.45rem;
+      padding: 0.6rem 3.4rem 0.6rem 2.45rem;
       color: var(--text);
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       width: 100%;
       outline: none;
       transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
     }
 
     .search-box:focus {
-      background: rgba(5, 8, 16, 0.85);
+      background: rgba(5, 8, 16, 0.88);
       border-color: rgba(129, 140, 248, 0.55);
       box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.22);
+    }
+
+    .search-shortcut {
+      position: absolute;
+      right: 0.65rem;
+      top: 50%;
+      transform: translateY(-50%);
+      padding: 0.15rem 0.45rem;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .sort-select {
+      background: rgba(5, 8, 16, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 0.6rem 0.95rem;
+      color: #e2e8f0;
+      font-size: 0.86rem;
+      outline: none;
     }
 
     .filter-pills {
@@ -252,7 +398,7 @@
       border: 1px solid rgba(255, 255, 255, 0.11);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
       color: #cbd5e1;
-      padding: 0.44rem 1rem;
+      padding: 0.44rem 0.98rem;
       border-radius: 999px;
       font-size: 0.84rem;
       font-weight: 500;
@@ -299,7 +445,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Cursor-Spotlight Glow */
     .card::before {
       content: "";
       position: absolute;
@@ -315,7 +460,6 @@
       z-index: 4;
     }
 
-    /* Diagonaler Glanz-Sweep beim Hover */
     .card::after {
       content: "";
       position: absolute;
@@ -360,16 +504,24 @@
     .browser-bar {
       position: relative;
       z-index: 3;
-      height: 27px;
-      background: rgba(9, 14, 26, 0.94);
+      height: 28px;
+      background: rgba(9, 14, 26, 0.95);
       border-bottom: 1px solid rgba(255, 255, 255, 0.07);
       display: flex;
       align-items: center;
+      justify-content: space-between;
       padding: 0 12px;
       gap: 6px;
     }
 
-    .browser-dot { width: 7px; height: 7px; border-radius: 50%; }
+    .browser-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .browser-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
     .browser-dot:nth-child(1) { background: #ef4444; opacity: 0.85; }
     .browser-dot:nth-child(2) { background: #f59e0b; opacity: 0.85; }
     .browser-dot:nth-child(3) { background: #10b981; opacity: 0.85; }
@@ -386,7 +538,7 @@
     .preview-viewport {
       position: relative;
       width: 100%;
-      height: calc(100% - 27px);
+      height: calc(100% - 28px);
       overflow: hidden;
       background: #070b14;
     }
@@ -401,6 +553,10 @@
       transform-origin: top left;
       pointer-events: none;
       background: #ffffff;
+    }
+
+    .live-iframe.interactive {
+      pointer-events: auto;
     }
 
     .custom-preview-img {
@@ -418,6 +574,10 @@
       inset: 0;
       z-index: 2;
       background: linear-gradient(to bottom, transparent 62%, rgba(5, 7, 13, 0.55));
+    }
+
+    .preview-shield.disabled {
+      display: none;
     }
 
     .card-body {
@@ -482,7 +642,7 @@
     .lang-dot { width: 9px; height: 9px; border-radius: 50%; box-shadow: 0 0 8px currentColor; }
     .card-stats { display: flex; gap: 0.85rem; font-weight: 500; }
 
-    /* Liquid Glass Modals */
+    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -505,8 +665,8 @@
     .modal {
       background: linear-gradient(
         160deg,
-        rgba(22, 30, 52, 0.92) 0%,
-        rgba(11, 16, 29, 0.96) 100%
+        rgba(22, 30, 52, 0.93) 0%,
+        rgba(11, 16, 29, 0.97) 100%
       );
       backdrop-filter: blur(24px) saturate(180%);
       border: 1px solid rgba(255, 255, 255, 0.16);
@@ -516,7 +676,7 @@
         0 0 45px rgba(99, 102, 241, 0.2);
       border-radius: 26px;
       width: 100%;
-      max-width: 810px;
+      max-width: 840px;
       max-height: 90vh;
       overflow-y: auto;
       position: relative;
@@ -530,17 +690,17 @@
 
     .modal-close {
       position: absolute;
-      top: 0.9rem;
-      right: 0.9rem;
-      width: 38px;
-      height: 38px;
+      top: 0.85rem;
+      right: 0.85rem;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(12, 17, 30, 0.85);
+      background: rgba(12, 17, 30, 0.88);
       backdrop-filter: blur(12px);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
       color: #fff;
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       z-index: 20;
       display: flex;
       align-items: center;
@@ -560,6 +720,24 @@
       background: #070b14;
       position: relative;
       overflow: hidden;
+    }
+
+    .interact-toggle {
+      margin-right: 2.6rem;
+      padding: 0.18rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #e0e7ff;
+      transition: all 0.2s;
+    }
+
+    .interact-toggle.active {
+      background: var(--success);
+      border-color: transparent;
+      color: #052e16;
     }
 
     .detail-content { padding: 2.15rem; }
@@ -595,22 +773,37 @@
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
       border-radius: 15px;
       padding: 0.95rem 1.05rem;
-      transition: border-color 0.2s, background 0.2s;
-    }
-
-    .stat-box:hover {
-      border-color: rgba(255, 255, 255, 0.26);
-      background: rgba(255, 255, 255, 0.07);
     }
 
     .stat-label { font-size: 0.76rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
     .stat-value { font-size: 1.28rem; font-weight: 700; color: #fff; margin-top: 0.25rem; }
 
-    .lang-section { margin-bottom: 2.1rem; }
-    .lang-section h4 { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 0.65rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .detail-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    @media (max-width: 720px) { .detail-split { grid-template-columns: 1fr; } }
+
+    .detail-panel {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 16px;
+      padding: 1.15rem;
+    }
+
+    .detail-panel h4 {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
 
     .lang-bar {
-      height: 11px;
+      height: 10px;
       border-radius: 999px;
       overflow: hidden;
       display: flex;
@@ -622,28 +815,55 @@
     .lang-legend {
       display: flex;
       flex-wrap: wrap;
-      gap: 1.1rem;
-      font-size: 0.86rem;
+      gap: 0.9rem;
+      font-size: 0.84rem;
       color: #cbd5e1;
     }
 
-    .lang-legend-item { display: flex; align-items: center; gap: 0.45rem; }
+    .lang-legend-item { display: flex; align-items: center; gap: 0.4rem; }
+
+    .commit-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      font-size: 0.84rem;
+    }
+
+    .commit-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      color: #e2e8f0;
+    }
+
+    .commit-msg {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .commit-date {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
 
     .detail-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 1rem;
+      gap: 0.9rem;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.55rem;
-      padding: 0.88rem 1.55rem;
+      gap: 0.5rem;
+      padding: 0.82rem 1.45rem;
       border-radius: 14px;
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       text-decoration: none;
       border: 1px solid rgba(255, 255, 255, 0.2);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
@@ -656,13 +876,54 @@
       color: #fff;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 8px 24px rgba(99, 102, 241, 0.4);
     }
-    .btn-primary:hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 12px 32px rgba(99, 102, 241, 0.58); }
     .btn-secondary { background: rgba(255, 255, 255, 0.07); color: #fff; }
     .btn-secondary:hover { background: rgba(255, 255, 255, 0.13); }
     .btn-success { background: var(--success); color: #052e16; border-color: rgba(255, 255, 255, 0.35); }
 
+    /* Command Palette (Cmd+K) */
+    .cmd-modal {
+      max-width: 580px;
+      padding: 1rem;
+    }
+
+    .cmd-input {
+      width: 100%;
+      background: rgba(5, 8, 16, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 0.85rem 1.1rem;
+      color: #fff;
+      font-size: 1rem;
+      outline: none;
+      margin-bottom: 0.75rem;
+    }
+
+    .cmd-results {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      max-height: 340px;
+      overflow-y: auto;
+    }
+
+    .cmd-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 1rem;
+      border-radius: 12px;
+      background: transparent;
+      border: 1px solid transparent;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .cmd-item:hover, .cmd-item.selected {
+      background: rgba(99, 102, 241, 0.18);
+      border-color: rgba(129, 140, 248, 0.35);
+    }
+
     /* Admin Backend */
-    .admin-modal { max-width: 880px; padding: 2.1rem; }
+    .admin-modal { max-width: 900px; padding: 2.1rem; }
     .admin-header { margin-bottom: 1.5rem; padding-right: 2.5rem; }
     .admin-header h2 { font-size: 1.65rem; margin-bottom: 0.3rem; }
     .admin-header p { color: var(--text-muted); font-size: 0.92rem; }
@@ -695,9 +956,16 @@
 
     .admin-item-top {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 1rem;
+    }
+
+    .admin-toggles {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
     }
 
     .admin-inputs {
@@ -718,17 +986,18 @@
       width: 100%;
     }
 
-    .switch { position: relative; display: inline-block; width: 46px; height: 26px; }
+    .switch { position: relative; display: inline-block; width: 44px; height: 24px; }
     .switch input { opacity: 0; width: 0; height: 0; }
     .slider {
       position: absolute; inset: 0;
       background-color: #334155; transition: .3s; border-radius: 999px;
     }
     .slider:before {
-      position: absolute; content: ""; height: 20px; width: 20px;
+      position: absolute; content: ""; height: 18px; width: 18px;
       left: 3px; bottom: 3px; background-color: white; transition: .3s; border-radius: 50%;
     }
     input:checked + .slider { background-color: var(--success); }
+    input:checked + .slider.gold { background-color: var(--gold); }
     input:checked + .slider:before { transform: translateX(20px); }
 
     .skeleton {
@@ -768,13 +1037,27 @@
         <span>Projekte: <strong id="metric-count">–</strong></span>
         <span>·</span>
         <span>Gesamt-Stars: <strong id="metric-stars">–</strong></span>
+        <span>·</span>
+        <span class="kbd-hint" onclick="openCmdModal()">Schnellsuche ⌘K</span>
       </div>
     </header>
 
+    <!-- FEATURED SPOTLIGHT -->
+    <section id="featured-section" class="featured-wrap"></section>
+
+    <!-- FILTER & SORTIERUNG -->
     <div id="controls-bar" class="controls liquid-glass">
-      <div class="search-wrap">
-        <span class="search-icon">⌕</span>
-        <input type="text" id="search-input" class="search-box" placeholder="Projekt suchen...">
+      <div class="controls-left">
+        <div class="search-wrap">
+          <span class="search-icon">⌕</span>
+          <input type="text" id="search-input" class="search-box" placeholder="Projekt suchen...">
+          <span class="search-shortcut">⌘K</span>
+        </div>
+        <select id="sort-select" class="sort-select" aria-label="Sortierung">
+          <option value="updated">Zuletzt aktualisiert</option>
+          <option value="stars">Meiste Stars</option>
+          <option value="name">Alphabetisch (A–Z)</option>
+        </select>
       </div>
       <div id="lang-filters" class="filter-pills"></div>
     </div>
@@ -788,6 +1071,14 @@
     <footer>
       Gehostet auf GitHub Pages · <a href="https://github.com/craziestboionearth" target="_blank" rel="noopener">GitHub Profil öffnen ↗</a>
     </footer>
+  </div>
+
+  <!-- COMMAND PALETTE MODAL (⌘K) -->
+  <div id="cmd-modal" class="modal-backdrop">
+    <div class="modal cmd-modal">
+      <input type="text" id="cmd-input" class="cmd-input" placeholder="Projektname oder Sprache eintippen..." autocomplete="off">
+      <div id="cmd-results" class="cmd-results"></div>
+    </div>
   </div>
 
   <!-- DETAIL MODAL -->
@@ -829,10 +1120,18 @@
           </div>
         </div>
 
-        <div class="lang-section">
-          <h4>Verwendete Sprachen</h4>
-          <div id="d-lang-bar" class="lang-bar"></div>
-          <div id="d-lang-legend" class="lang-legend"></div>
+        <div class="detail-split">
+          <div class="detail-panel">
+            <h4>Verwendete Sprachen</h4>
+            <div id="d-lang-bar" class="lang-bar"></div>
+            <div id="d-lang-legend" class="lang-legend"></div>
+          </div>
+          <div class="detail-panel">
+            <h4>Letzte Aktivitäten (Commits)</h4>
+            <div id="d-commits" class="commit-list">
+              <span style="color:var(--text-muted)">Lade Commits...</span>
+            </div>
+          </div>
         </div>
 
         <div class="detail-actions">
@@ -849,7 +1148,7 @@
       <button class="modal-close" onclick="closeModals()" title="Schließen (ESC)">✕</button>
       <div class="admin-header">
         <h2>Projekt-Verwaltung (Backend)</h2>
-        <p>Steuere, welche Projekte öffentlich sichtbar sind und passe Beschreibungen oder eigene Vorschaubilder an.</p>
+        <p>Steuere Sichtbarkeit, markiere ein Featured-Projekt für das obere Spotlight und passe Texte oder Bilder an.</p>
       </div>
 
       <div class="admin-toolbar">
@@ -868,8 +1167,8 @@
 
   <script>
     const USERNAME = 'craziestboionearth';
-    const REPO_CACHE_KEY = `gh_repos_${USERNAME}_v6`;
-    const CONFIG_STORAGE_KEY = `gh_admin_config_${USERNAME}_v1`;
+    const REPO_CACHE_KEY = `gh_repos_${USERNAME}_v7`;
+    const CONFIG_STORAGE_KEY = `gh_admin_config_${USERNAME}_v2`;
 
     const LANG_COLORS = {
       JavaScript: '#f1e05a', TypeScript: '#3178c6', HTML: '#e34c26',
@@ -879,9 +1178,11 @@
     };
 
     let allRepos = [];
-    let siteConfig = { hidden: [], overrides: {} };
+    let siteConfig = { hidden: [], featured: null, overrides: {} };
     let activeLang = 'Alle';
     let searchQuery = '';
+    let sortBy = 'updated';
+    let cmdSelectedIndex = 0;
 
     // Versteckter 5x-Klick-Trigger auf das Profil-Badge
     let clickCount = 0;
@@ -897,8 +1198,19 @@
       }
     });
 
+    // Tastatur-Shortcuts: Cmd+K / Ctrl+K für Command Palette, ESC zum Schließen
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeModals();
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        const cmdModal = document.getElementById('cmd-modal');
+        if (cmdModal.classList.contains('open')) {
+          closeModals();
+        } else {
+          openCmdModal();
+        }
+      } else if (e.key === 'Escape') {
+        closeModals();
+      }
     });
 
     window.addEventListener('resize', scaleAllIframes);
@@ -915,14 +1227,19 @@
       const local = localStorage.getItem(CONFIG_STORAGE_KEY);
       if (local) {
         try {
-          siteConfig = JSON.parse(local);
+          siteConfig = { ...siteConfig, ...JSON.parse(local) };
         } catch (e) {}
       }
     }
 
     function saveLocalConfig() {
       localStorage.setItem(CONFIG_STORAGE_KEY, JSON.stringify(siteConfig));
+      renderAll();
+    }
+
+    function renderAll() {
       updateMetrics();
+      renderFeatured();
       renderFilters();
       renderGrid();
     }
@@ -958,7 +1275,7 @@
     function scaleAllIframes() {
       document.querySelectorAll('.preview-viewport').forEach(box => {
         const iframe = box.querySelector('.live-iframe');
-        if (iframe) {
+        if (iframe && box.clientWidth > 0) {
           const scale = box.clientWidth / 1280;
           iframe.style.transform = `scale(${scale})`;
         }
@@ -985,6 +1302,66 @@
       });
     }
 
+    /* Featured Spotlight rendern */
+    function renderFeatured() {
+      const section = document.getElementById('featured-section');
+      const visible = allRepos.filter(r => !siteConfig.hidden.includes(r.name));
+      if (visible.length === 0) {
+        section.classList.remove('visible');
+        return;
+      }
+
+      const repo = visible.find(r => r.name === siteConfig.featured) || visible[0];
+      const title = formatTitle(repo.name);
+      const desc = getDescription(repo);
+      const liveUrl = getLiveUrl(repo);
+      const customImg = getCustomImage(repo);
+      const lang = repo.language || 'Web';
+      const dotColor = LANG_COLORS[repo.language] || '#6366f1';
+
+      const previewContent = customImg
+        ? `<img class="custom-preview-img" src="${customImg}" alt="${title}">`
+        : `<iframe class="live-iframe" src="${liveUrl}" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>`;
+
+      section.innerHTML = `
+        <div class="featured-card liquid-glass">
+          <div class="featured-preview" onclick="openDetailModal('${repo.name}')">
+            <div class="browser-bar">
+              <div class="browser-left">
+                <span class="browser-dot"></span>
+                <span class="browser-dot"></span>
+                <span class="browser-dot"></span>
+                <span class="browser-url">${USERNAME}.github.io/${repo.name}</span>
+              </div>
+            </div>
+            <div class="preview-viewport">
+              ${previewContent}
+              <div class="preview-shield"></div>
+            </div>
+          </div>
+          <div class="featured-body">
+            <span class="featured-tag">★ Featured Spotlight</span>
+            <h2 class="featured-title">${title}</h2>
+            <p class="featured-desc">${desc}</p>
+            <div class="featured-meta">
+              <span class="lang-tag">
+                <span class="lang-dot" style="background:${dotColor}; color:${dotColor};"></span>
+                ${lang}
+              </span>
+              <span>★ ${repo.stargazers_count} Stars</span>
+              <span>Update: ${new Date(repo.updated_at).toLocaleDateString('de-DE')}</span>
+            </div>
+            <div class="featured-actions">
+              <a href="${liveUrl}" target="_blank" rel="noopener" class="btn btn-primary">Live-App starten ↗</a>
+              <button class="btn btn-secondary" onclick="openDetailModal('${repo.name}')">Stats & Details</button>
+            </div>
+          </div>
+        </div>
+      `;
+      section.classList.add('visible');
+      requestAnimationFrame(scaleAllIframes);
+    }
+
     function renderFilters() {
       const visibleRepos = allRepos.filter(r => !siteConfig.hidden.includes(r.name));
       const langs = ['Alle', ...new Set(visibleRepos.map(r => r.language).filter(Boolean))];
@@ -1005,14 +1382,27 @@
       renderGrid();
     });
 
+    document.getElementById('sort-select').addEventListener('change', (e) => {
+      sortBy = e.target.value;
+      renderGrid();
+    });
+
     function renderGrid() {
       const grid = document.getElementById('projects-grid');
-      const filtered = allRepos.filter(repo => {
+      let filtered = allRepos.filter(repo => {
         if (siteConfig.hidden.includes(repo.name)) return false;
         if (activeLang !== 'Alle' && repo.language !== activeLang) return false;
         const text = `${repo.name} ${getDescription(repo)}`.toLowerCase();
         return text.includes(searchQuery);
       });
+
+      if (sortBy === 'stars') {
+        filtered.sort((a, b) => b.stargazers_count - a.stargazers_count);
+      } else if (sortBy === 'name') {
+        filtered.sort((a, b) => a.name.localeCompare(b.name));
+      } else {
+        filtered.sort((a, b) => new Date(b.updated_at) - new Date(a.updated_at));
+      }
 
       if (filtered.length === 0) {
         grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 3rem 0;">Keine passenden Projekte gefunden.</p>';
@@ -1026,7 +1416,7 @@
         const customImg = getCustomImage(repo);
         const lang = repo.language || 'Web';
         const dotColor = LANG_COLORS[repo.language] || '#6366f1';
-        const delay = Math.min(index * 65, 600);
+        const delay = Math.min(index * 60, 550);
 
         const previewContent = customImg
           ? `<img class="custom-preview-img" src="${customImg}" alt="${title}" loading="lazy">`
@@ -1036,10 +1426,12 @@
           <article class="card liquid-glass" style="animation-delay: ${delay}ms;" onclick="openDetailModal('${repo.name}')">
             <div class="preview-box">
               <div class="browser-bar">
-                <span class="browser-dot"></span>
-                <span class="browser-dot"></span>
-                <span class="browser-dot"></span>
-                <span class="browser-url">${USERNAME}.github.io/${repo.name}</span>
+                <div class="browser-left">
+                  <span class="browser-dot"></span>
+                  <span class="browser-dot"></span>
+                  <span class="browser-dot"></span>
+                  <span class="browser-url">${USERNAME}.github.io/${repo.name}</span>
+                </div>
               </div>
               <div class="preview-viewport">
                 ${previewContent}
@@ -1073,6 +1465,77 @@
       });
     }
 
+    /* Command Palette (Cmd+K) */
+    function openCmdModal() {
+      closeModals();
+      cmdSelectedIndex = 0;
+      const modal = document.getElementById('cmd-modal');
+      const input = document.getElementById('cmd-input');
+      input.value = '';
+      modal.classList.add('open');
+      renderCmdResults('');
+      setTimeout(() => input.focus(), 40);
+    }
+
+    function renderCmdResults(query) {
+      const visible = allRepos.filter(r => !siteConfig.hidden.includes(r.name));
+      const matches = visible.filter(r =>
+        `${r.name} ${r.language || ''} ${getDescription(r)}`.toLowerCase().includes(query.toLowerCase())
+      );
+
+      const container = document.getElementById('cmd-results');
+      if (matches.length === 0) {
+        container.innerHTML = '<div style="padding:1rem; text-align:center; color:var(--text-muted); font-size:0.9rem;">Keine Treffer</div>';
+        return;
+      }
+
+      container.innerHTML = matches.map((repo, idx) => `
+        <div class="cmd-item ${idx === cmdSelectedIndex ? 'selected' : ''}" onclick="closeModals(); openDetailModal('${repo.name}')">
+          <div>
+            <strong>${formatTitle(repo.name)}</strong>
+            <div style="font-size:0.78rem; color:var(--text-muted);">${repo.language || 'Web'} · ★ ${repo.stargazers_count}</div>
+          </div>
+          <span style="font-size:0.78rem; color:#a5b4fc;">Öffnen ↵</span>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('cmd-input').addEventListener('input', (e) => {
+      cmdSelectedIndex = 0;
+      renderCmdResults(e.target.value);
+    });
+
+    document.getElementById('cmd-input').addEventListener('keydown', (e) => {
+      const items = document.querySelectorAll('#cmd-results .cmd-item');
+      if (items.length === 0) return;
+
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        cmdSelectedIndex = (cmdSelectedIndex + 1) % items.length;
+        renderCmdResults(e.target.value);
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        cmdSelectedIndex = (cmdSelectedIndex - 1 + items.length) % items.length;
+        renderCmdResults(e.target.value);
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        items[cmdSelectedIndex]?.click();
+      }
+    });
+
+    /* Detail Modal inkl. Live-Interaktionsmodus & Commits */
+    function toggleIframeInteraction(btn) {
+      const iframe = document.querySelector('#d-hero-wrap .live-iframe');
+      const shield = document.querySelector('#d-hero-wrap .preview-shield');
+      if (!iframe || !shield) return;
+
+      const isNowInteractive = !iframe.classList.contains('interactive');
+      iframe.classList.toggle('interactive', isNowInteractive);
+      shield.classList.toggle('disabled', isNowInteractive);
+      btn.classList.toggle('active', isNowInteractive);
+      btn.textContent = isNowInteractive ? '● Interaktiv aktiv' : 'Live testen';
+    }
+
     async function openDetailModal(repoName) {
       const repo = allRepos.find(r => r.name === repoName);
       if (!repo) return;
@@ -1083,15 +1546,18 @@
 
       heroWrap.innerHTML = `
         <div class="browser-bar">
-          <span class="browser-dot"></span>
-          <span class="browser-dot"></span>
-          <span class="browser-dot"></span>
-          <span class="browser-url">${liveUrl}</span>
+          <div class="browser-left">
+            <span class="browser-dot"></span>
+            <span class="browser-dot"></span>
+            <span class="browser-dot"></span>
+            <span class="browser-url">${liveUrl}</span>
+          </div>
+          ${!customImg ? `<button class="interact-toggle" onclick="toggleIframeInteraction(this)">Live testen</button>` : ''}
         </div>
         <div class="preview-viewport">
           ${customImg
             ? `<img class="custom-preview-img" src="${customImg}" alt="${repo.name}">`
-            : `<iframe class="live-iframe" src="${liveUrl}" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>`}
+            : `<iframe class="live-iframe" src="${liveUrl}" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>`}
           <div class="preview-shield"></div>
         </div>
       `;
@@ -1110,47 +1576,67 @@
 
       const bar = document.getElementById('d-lang-bar');
       const legend = document.getElementById('d-lang-legend');
+      const commitsBox = document.getElementById('d-commits');
       bar.innerHTML = '<div style="width:100%; background:#334155;"></div>';
-      legend.innerHTML = '<span style="color:var(--text-muted)">Lade Sprach-Statistiken...</span>';
+      legend.innerHTML = '<span style="color:var(--text-muted)">Lade Sprachen...</span>';
+      commitsBox.innerHTML = '<span style="color:var(--text-muted)">Lade letzte Commits...</span>';
 
       document.getElementById('detail-modal').classList.add('open');
       requestAnimationFrame(scaleAllIframes);
 
-      try {
-        const res = await fetch(repo.languages_url);
-        const langs = await res.json();
-        const total = Object.values(langs).reduce((a, b) => a + b, 0);
+      // Sprachen & letzte Commits parallel laden
+      fetch(repo.languages_url)
+        .then(r => r.json())
+        .then(langs => {
+          const total = Object.values(langs).reduce((a, b) => a + b, 0);
+          if (total === 0) {
+            legend.innerHTML = '<span>Keine Sprachdaten verfügbar</span>';
+            return;
+          }
+          const entries = Object.entries(langs).map(([name, bytes]) => ({
+            name,
+            pct: ((bytes / total) * 100).toFixed(1),
+            color: LANG_COLORS[name] || '#818cf8'
+          }));
+          bar.innerHTML = entries.map(e =>
+            `<div style="width:${e.pct}%; background:${e.color}; border-radius: 999px;" title="${e.name}: ${e.pct}%"></div>`
+          ).join('');
+          legend.innerHTML = entries.map(e => `
+            <span class="lang-legend-item">
+              <span class="lang-dot" style="background:${e.color}; color:${e.color};"></span>
+              <strong>${e.name}</strong> ${e.pct}%
+            </span>
+          `).join('');
+        })
+        .catch(() => { legend.innerHTML = '<span>Sprachdaten nicht verfügbar.</span>'; });
 
-        if (total === 0) {
-          legend.innerHTML = '<span>Keine Sprachdaten verfügbar</span>';
-          return;
-        }
-
-        const entries = Object.entries(langs).map(([name, bytes]) => ({
-          name,
-          pct: ((bytes / total) * 100).toFixed(1),
-          color: LANG_COLORS[name] || '#818cf8'
-        }));
-
-        bar.innerHTML = entries.map(e =>
-          `<div style="width:${e.pct}%; background:${e.color}; border-radius: 999px;" title="${e.name}: ${e.pct}%"></div>`
-        ).join('');
-
-        legend.innerHTML = entries.map(e => `
-          <span class="lang-legend-item">
-            <span class="lang-dot" style="background:${e.color}; color:${e.color};"></span>
-            <strong>${e.name}</strong> ${e.pct}%
-          </span>
-        `).join('');
-      } catch (e) {
-        legend.innerHTML = '<span>Sprachdaten konnten nicht geladen werden.</span>';
-      }
+      fetch(`https://api.github.com/repos/${USERNAME}/${repo.name}/commits?per_page=3`)
+        .then(r => r.json())
+        .then(commits => {
+          if (!Array.isArray(commits) || commits.length === 0) {
+            commitsBox.innerHTML = '<span>Keine Commits gefunden.</span>';
+            return;
+          }
+          commitsBox.innerHTML = commits.map(c => {
+            const msg = c.commit.message.split('\n')[0];
+            const date = new Date(c.commit.author.date).toLocaleDateString('de-DE');
+            return `
+              <div class="commit-item">
+                <span class="commit-msg" title="${msg.replace(/"/g, '&quot;')}">• ${msg}</span>
+                <span class="commit-date">${date}</span>
+              </div>
+            `;
+          }).join('');
+        })
+        .catch(() => { commitsBox.innerHTML = '<span>Commits konnten nicht geladen werden.</span>'; });
     }
 
+    /* Admin Backend */
     function openAdminModal() {
       const list = document.getElementById('admin-list');
       list.innerHTML = allRepos.map(repo => {
         const isVisible = !siteConfig.hidden.includes(repo.name);
+        const isFeatured = siteConfig.featured === repo.name;
         const customDesc = siteConfig.overrides?.[repo.name]?.description || '';
         const customImg = siteConfig.overrides?.[repo.name]?.image || '';
 
@@ -1161,13 +1647,22 @@
                 <strong>${formatTitle(repo.name)}</strong>
                 <span style="color: var(--text-muted); font-size: 0.82rem; margin-left: 0.5rem;">(${repo.name})</span>
               </div>
-              <label style="display:flex; align-items:center; gap:0.6rem; font-size:0.85rem;">
-                <span>${isVisible ? 'Sichtbar' : 'Ausgeblendet'}</span>
-                <span class="switch">
-                  <input type="checkbox" ${isVisible ? 'checked' : ''} onchange="toggleRepoVisibility('${repo.name}', this.checked)">
-                  <span class="slider"></span>
-                </span>
-              </label>
+              <div class="admin-toggles">
+                <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.84rem;">
+                  <span>Featured</span>
+                  <span class="switch">
+                    <input type="checkbox" ${isFeatured ? 'checked' : ''} onchange="toggleFeatured('${repo.name}', this.checked)">
+                    <span class="slider gold"></span>
+                  </span>
+                </label>
+                <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.84rem;">
+                  <span>${isVisible ? 'Sichtbar' : 'Ausgeblendet'}</span>
+                  <span class="switch">
+                    <input type="checkbox" ${isVisible ? 'checked' : ''} onchange="toggleRepoVisibility('${repo.name}', this.checked)">
+                    <span class="slider"></span>
+                  </span>
+                </label>
+              </div>
             </div>
             <div class="admin-inputs">
               <input class="admin-input" type="text" placeholder="Eigene Beschreibung (optional)" value="${customDesc.replace(/"/g, '&quot;')}" onchange="updateOverride('${repo.name}', 'description', this.value)">
@@ -1178,6 +1673,12 @@
       }).join('');
 
       document.getElementById('admin-modal').classList.add('open');
+    }
+
+    function toggleFeatured(repoName, active) {
+      siteConfig.featured = active ? repoName : null;
+      saveLocalConfig();
+      openAdminModal();
     }
 
     function toggleRepoVisibility(repoName, visible) {
@@ -1206,7 +1707,7 @@
 
     function resetConfig() {
       localStorage.removeItem(CONFIG_STORAGE_KEY);
-      siteConfig = { hidden: [], overrides: {} };
+      siteConfig = { hidden: [], featured: null, overrides: {} };
       saveLocalConfig();
       openAdminModal();
     }
@@ -1228,9 +1729,7 @@
       if (cached) {
         try {
           allRepos = JSON.parse(cached);
-          updateMetrics();
-          renderFilters();
-          renderGrid();
+          renderAll();
         } catch (e) {}
       }
 
@@ -1240,9 +1739,7 @@
         const data = await res.json();
         allRepos = data.filter(r => r.has_pages && r.name.toLowerCase() !== `${USERNAME}.github.io`);
         localStorage.setItem(REPO_CACHE_KEY, JSON.stringify(allRepos));
-        updateMetrics();
-        renderFilters();
-        renderGrid();
+        renderAll();
       } catch (e) {
         if (allRepos.length === 0) {
           document.getElementById('projects-grid').innerHTML =
